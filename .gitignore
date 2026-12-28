@@ -1,0 +1,18 @@
+# Manufacturer documentation: not redistributed
+designs/*/datasheets/
+
+# macOS
+.DS_Store
+
+# KiCad local state
+*.kicad_prl
+*.lck
+_autosave-*
+*-backups/
+fp-info-cache
+
+# Generated report files (the PDF itself is versioned)
+**/schematic_report/figures/
+**/schematic_report/.quarto/
+**/schematic_report/.gitignore
+**/schematic_report/schematic_report.tex

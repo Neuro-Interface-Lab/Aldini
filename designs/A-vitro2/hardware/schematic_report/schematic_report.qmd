@@ -1,0 +1,251 @@
+---
+title: "A-vitro2: Schematic Report"
+subtitle: "Block-by-block description and design justification, schematic revision 0.1"
+author: "F. Kolbl"
+date: "2026-12-28"
+format:
+  pdf:
+    pdf-engine: xelatex
+    documentclass: scrartcl
+    papersize: a4
+    fontsize: 10pt
+    geometry: [margin=22mm]
+    toc: true
+    toc-depth: 1
+    number-sections: false
+    colorlinks: true
+    fig-pos: "H"
+    tbl-cap-location: top
+    include-in-header:
+      text: |
+        \usepackage{booktabs}
+        \setlength{\emergencystretch}{3em}
+---
+
+## Scope and method {.unnumbered}
+
+This report describes the schematic of A-vitro2, a two-channel voltage-controlled stimulator for microelectrode arrays, and justifies each design choice. Sections 1 to 7 follow the numbering of the schematic windows. Requirement identifiers (OUT-1, PWR-2, etc.) refer to [`requirement.md`](../requirement.md), version 0.3.
+
+The basis of each quantitative choice is identified as follows:
+
+- **[D]** value or recommendation taken from the manufacturer datasheet;
+- **[C]** calculation, reproducible with `calculations.py`;
+- **[A]** assumption or engineering judgement, to be confirmed by measurement.
+
+Nothing in this report has been measured. The circuit has not been simulated in SPICE; the stability analysis of Section 6 uses a single-pole amplifier model.
+
+![Overview of the schematic. The two grounds are `GND` (isolated, bath reference) and `GND_USB` (host side).](figures/sheet.pdf){width=100%}
+
+Signals flow from the USB connector (top left) to the electrodes (bottom right). Only four components cross the isolation barrier: U2 (USB data), U3 and U4 (power) and U6 (events).
+
+# 1. USB input and data isolation
+
+![Window 1: USB input and data isolation.](figures/window1.pdf){width=92%}
+
+**Function.** Receive 5 V and USB data from the host, protect them, and transfer the data across the barrier (CTL-5, PWR-1, PWR-2, PWR-6).
+
+| Choice | Justification | Basis |
+|:---|:-------------|:-:|
+| J1, USB-C receptacle, 5.1 kΩ on CC1 and CC2 | One resistor per CC pin identifies a device (sink) in both plug orientations. The connector type remains open until the enclosure is defined. | [A] |
+| F1, 750 mA resettable fuse | Above the 500 mA available from a USB 2.0 port and the 275 mA budget. Its voltage drop reduces the margin on the 4.5 V converter input (risk R9). | [A] |
+| U1, USBLC6-2SC6 | ESD protection of D+, D- and VBUS, with 3.5 pF maximum per line, negligible at 12 Mbit/s. | [D] |
+| U2, ADuM3160 | Full-speed USB isolator, 2.5 kV RMS for 1 minute. It handles the bidirectional bus without firmware. | [D] |
+| Side 1 powered from VBUS; side 2 with VBUS2 and VDD2 joined to 3.3 V | The two supply configurations given in the datasheet for a 5 V host side and a 3.3 V peripheral side. | [D] |
+| SPU and SPD high | Selects full speed. Both pins must have the same level. | [D] |
+| PIN tied to VDD2 | The pull-up seen by the host is connected as soon as the isolated side is powered. | [D] |
+| R3 to R6, 24 Ω | Series termination required on each side at full speed (24 Ω ± 1 %). Pull-up and pull-down resistors are internal. | [D] |
+
+: Design choices, window 1 {tbl-colwidths="[28,62,10]"}
+
+# 2. Power supplies
+
+![Window 2: power supplies.](figures/window2.pdf){width=88%}
+
+**Function.** Generate the isolated ±5 V and 3.3 V rails, and a small 3.3 V rail on the host side for the event outputs (PWR-3 to PWR-5, PWR-8, PWR-9).
+
+| Choice | Justification | Basis |
+|:---|:-------------|:-:|
+| U3, TMR 0521 | Isolated ±5 V, ±200 mA, 4.5 to 9 V input, 1600 V DC isolation. ±1 % set accuracy. | [D] |
+| U4, TMR 0510 | Isolated 3.3 V, 500 mA. The controller alone draws 148 mA typical, 226 mA maximum at 25 °C and 480 MHz with peripherals disabled, which leaves a factor of two. | [D] |
+| Two converters rather than one | Keeps the pulsed controller current out of the analogue rails and avoids a linear 5 V to 3.3 V conversion, which would dissipate about 0.34 W at 200 mA. | [C] |
+| L1, L2 (22 µH) with C8, C9 (22 µF) | Corner at 7.2 kHz, i.e. 46 dB of attenuation at 100 kHz, the lowest converter switching frequency. The 50 mV peak-to-peak ripple would fall to about 0.3 mV. | [C] |
+| C10, C11 (47 µF) with R7, R8 (1 Ω) | Damping branch equal to the filter characteristic impedance (1 Ω). It limits resonance to 5.9 dB near 7 kHz. | [C] |
+| Capacitance per rail well below 470 µF | Maximum capacitive load of the TMR 0521; about 100 µF is fitted per rail. | [D] |
+| C5, C12, 2.2 µF | Total of 5.5 µF on VBUS, below the 10 µF allowed by USB 2.0 at connection (PWR-11). The initial 4.7 µF gave 10.5 µF. | [C] |
+| U5, AP2112K-3.3 | Supplies only the host side of the event isolator. Stable with 1 µF ceramic capacitors. | [D] |
+| FB3 with C15, C16 | Separates the ADC supply (+3.3VA) from the digital 3.3 V rail. | [A] |
+
+: Design choices, window 2 {tbl-colwidths="[28,62,10]"}
+
+**Points to verify.** The ±5 V rails will be lightly loaded, about 10 to 20 mA out of 200 mA. The datasheet guarantees 5 % cross regulation only for a 25 %/100 % load asymmetry, so the actual rail voltages must be measured. Converter inrush also includes the charge of the secondary capacitors, which the 10 µF criterion does not cover.
+
+# 3. Event outputs
+
+![Window 3: event outputs.](figures/window3.pdf){width=88%}
+
+**Function.** Provide four isolated, buffered event signals on SMA connectors and on a ribbon connector (EVT-1, EVT-2, EVT-8, PWR-7, PWR-8).
+
+| Choice | Justification | Basis |
+|:---|:-------------|:-:|
+| U6, ISO6740F | Four channels in the same direction. The F suffix sets the outputs **low** when the input side is unpowered, so that no false event is produced. | [D] |
+| Output side powered from the host side | The SMA shells are connected to `GND_USB`; a recording system therefore never touches the bath reference. | [A] |
+| U7, 74LVC125 | One buffer per output, ±50 mA absolute maximum per pin, compared with ±15 mA for the isolator. | [D] |
+| R9 to R12, 100 Ω | Limits the current of a shorted output to 33 mA and damps cable reflections. | [C] |
+| J6, 2 × 5 ribbon connector | One ground conductor beside each signal reduces crosstalk between events. | [A] |
+
+: Design choices, window 3 {tbl-colwidths="[28,62,10]"}
+
+**Limits.** The outputs are intended for high-impedance inputs: into 50 Ω, the high level would be only 1.1 V. Shorting all four outputs simultaneously (132 mA) would exceed the 100 mA supply-pin rating of U7. Since the shells are connected to the host ground, a ground loop may still exist between the PC and the recording system, but not through the bath.
+
+# 4. Microcontroller
+
+![Window 4: microcontroller.](figures/window4.pdf){width=72%}
+
+**Function.** Store and play the waveforms, control the output states, generate the events, sample the current and communicate with the host (CTL-1 to CTL-6).
+
+| Choice | Justification | Basis |
+|:---|:-------------|:-:|
+| U8, STM32H743VIT6, LQFP100 | 480 MHz, USB full speed, 16-bit ADCs. The LQFP100 package has enough pins and can be inspected and reworked by hand. | [D] |
+| Y1, 16 MHz crystal, 10 pF capacitors | Accurate time base for playback. The critical transconductance is 1.17 mA/V for a 100 Ω, 7 pF, 10 pF-load crystal, below the 1.5 mA/V limit. The crystal must satisfy these values. | [C] |
+| R13, 0 Ω | Position reserved to reduce the crystal drive level if required. | [A] |
+| C24, C25, 2.2 µF on VCAP | Value required for the internal regulator, with ESR below 100 mΩ. | [D] |
+| 100 nF per VDD pin and 10 µF | ST requires 100 nF per pin and at least 4.7 µF per package. | [D] |
+| VDDA: 1 µF and 100 nF; VREF+: 47 Ω, 1 µF and 100 nF | ST recommendation. The resistor filters the ADC reference. | [D] |
+| SPI1 on PA4, PA5, PA7 | SPI1 supports 133 MHz in master mode, against 50 MHz for the DAC. | [D] |
+| LDAC on PE9 (TIM1), switches on PD12 to PD15 (TIM4), events on PC6 to PC9 (TIM3) | Every timing-critical signal is a timer output. The three timers can be synchronised in hardware, without interrupt jitter (DYN-5, BAL-3, EVT-6). | [D] |
+| Currents on PC4 and PB1 | Channels 4 and 5, both available on ADC1 and ADC2, so that the two currents can be sampled simultaneously (CUR-5). | [D] |
+
+: Design choices, window 4 {tbl-colwidths="[28,62,10]"}
+
+# 5. Programming, reset and indicators
+
+![Window 5: programming, reset and indicators.](figures/window5.pdf){width=80%}
+
+**Function.** Give access to the controller for development and display the state of the device.
+
+| Choice | Justification | Basis |
+|:---|:-------------|:-:|
+| J7, 6-pin SWD header | Connection to an ST-LINK probe (SWDIO, SWCLK, NRST, SWO), inside the enclosure and not accessible to the user. | [A] |
+| BOOT0 button and 10 kΩ pull-down | Normal start-up by default; pressed during reset, it starts the internal bootloader, which allows programming through USB without a probe. | [D] |
+| RESET button and 100 nF | Manual reset with filtering of the NRST line. | [D] |
+| D1, red, on the 3.3 V rail | Indicates power without depending on firmware. About 1.3 mA. | [A] |
+| D2, green, STATUS; D3, green, STIM-ON | Driven by firmware, also available for debugging. About 1.8 mA for a forward voltage near 2.1 V. High-voltage green LEDs (about 3 V) must be avoided. | [A] |
+
+: Design choices, window 5 {tbl-colwidths="[28,62,10]"}
+
+**Isolation warning.** The ST-LINK connects `GND` to the ground of the PC and bypasses the isolation. It must never be connected while an MEA is attached.
+
+The three LEDs are 0603 surface-mount parts. Their position must be fixed together with the enclosure, near an edge or under a light guide.
+
+# 6. DAC, reference and bipolar stages
+
+![Window 6: DAC, reference and bipolar stages.](figures/window6.pdf){width=100%}
+
+**Function.** Convert the digital waveform into a ±4.096 V voltage (OUT-1 to OUT-4, DYN-2, DYN-5, PRO-2).
+
+**Principle.** The DAC8812 delivers a current, converted by a first amplifier (I/V) using the feedback resistor integrated in the DAC. A second amplifier adds the reference to obtain a bipolar output:
+
+$$V_{IV} = -V_{REF}\,\frac{D}{65536}, \qquad
+V_{OUT} = -\left(2\,V_{IV} + V_{REF}\right) = V_{REF}\left(\frac{D}{32768} - 1\right)$$
+
+With $V_{REF}$ = 4.096 V, the range is ±4.096 V and the step is 125 µV. It covers the required ±3.5 V with a 17 % margin for calibration.
+
+| Choice | Justification | Basis |
+|:---|:-------------|:-:|
+| U9, DAC8812, grade C | Two 16-bit channels, INL ±1 LSB, simultaneous update by LDAC, 0.5 µs settling. | [D] |
+| MSB pin at +5 V, RS pulled down | Start-up and reset at mid-scale, i.e. nominally 0 V. The pull-down keeps the DAC in reset until the firmware releases it. | [D] |
+| DAC supply at +5 V | Logic-high threshold of 2.4 V, compatible with direct 3.3 V drive. | [D] |
+| U12, REF5040 | 4.096 V, 0.05 % initial accuracy in high grade. Requires only 4.3 V, hence operation from the +5 V rail. The load is 2.5 mA, against 10 mA available. | [D][C] |
+| C43, 10 µF, with R36, 1 Ω | TI recommends 1 to 50 µF with an ESR of 1 to 1.5 Ω; a ceramic capacitor alone has too low an ESR. | [D] |
+| U10, U11, OPA2192 | Rail-to-rail output (110 mV from the rails at 10 kΩ), ±25 µV maximum offset at 25 °C, 10 MHz, 20 V/µs. One dual device per channel. | [D] |
+| C38, C40, 10 pF (I/V) | Within the 4 to 20 pF range recommended by TI. Phase margin of 57° and 0.8 dB of peaking, against 26° and 6.9 dB without the capacitor. | [D][C] |
+| C39, C41, 10 pF (bipolar) | Bandwidth of 1.1 MHz, i.e. 50 times the signal band, without peaking. | [C] |
+| Four identical 10 kΩ, 0.1 % resistors per channel | A single value, with two resistors in parallel for the gain of 2. It allows replacement by a matched resistor array. | [A] |
+
+: Design choices, window 6 {tbl-colwidths="[28,62,10]"}
+
+![Calculated behaviour. (a) Normalised response of the I/V stage for three feedback capacitors, with 61 pF at the summing node. (b) Largest positive current measurable as a function of the output voltage (Section 7).](figures/calculations.pdf){width=100%}
+
+**Points to verify.** The resistor tolerance alone gives a worst-case offset of ±8.2 mV, which must be calibrated. With 25 ppm/K resistors, the worst-case drift is 0.2 mV/K: the 1 mV objective of OUT-5 is then exceeded for a 5 K change after calibration. **Calibration at 37 °C or a matched resistor array is therefore recommended.** The mid-scale glitch (risk R1) remains to be measured.
+
+# 7. Output stage: filter, current sensing and switches
+
+![Window 7: output stage.](figures/window7.pdf){width=88%}
+
+**Function.** Filter the output if required, measure the current, and connect, short or isolate each electrode (DYN-7 to DYN-9, BAL-1 to BAL-5, CUR-1 to CUR-10).
+
+| Choice | Justification | Basis |
+|:---|:-------------|:-:|
+| R37, R41, 220 Ω with C52, C54, 3.3 nF | First-order low-pass at 219 kHz. Bypassed by fitting 0 Ω and omitting the capacitor. | [C] |
+| R38, R42, 100 Ω shunt | 0.1 % of a 100 kΩ electrode, and permanently in circuit. Placed **before** the switch, so that the amplifier bias current (35 nA typical) never reaches an isolated electrode. | [D][C] |
+| U14, U15, INA826, gain 20.8 | At least 100 dB of common-mode rejection at 5 kHz for a gain of 10. Set by a single 2.49 kΩ resistor. Full scale of ±790 µA, compared with a 290 µA peak in the electrode model at 20 kHz. | [D][C] |
+| VMID = 1.65 V, buffered by U16, TLV9061 | Centres the bipolar current signal in the ADC range. VMID is also sampled, so that its error can be subtracted. | [A] |
+| 470 Ω and 2.2 nF | Anti-aliasing corner at 154 kHz; 127 kHz combined with the INA826, above the 100 kHz required by CUR-6. | [C] |
+| D4, D5, BAT54S | The INA826 is powered at ±5 V and could drive the ADC beyond its limits; the diodes and the 470 Ω resistor clamp the signal. | [D] |
+| U13, ADG612 | Specified at ±5 V: 85 Ω typical, 115 Ω maximum, -0.5 pC typical injection and 0.1 nA maximum leakage at 25 °C. Four switches with independent parallel control, opening in 40 ns maximum. | [D] |
+| Series and shunt switch per channel | Gives the three states: active, shorted, high impedance (BAL-1, BAL-2). | [A] |
+| 10 kΩ pull-downs on the four commands | The switches are active-high: during reset, both channels are in high impedance (PRO-1). | [D] |
+| J8, 1 × 4 header, 2.54 mm | Dupont leads (MEC-4), with two bath contacts between the channels. | [A] |
+
+: Design choices, window 7 {tbl-colwidths="[28,62,10]"}
+
+**ADG612 instead of ADGS1212.** `requirement.md` mentions the ADGS1212 as an example (risk R4). The ADG612 is preferred because its on-resistance is specified at ±5 V and its parallel inputs can be driven directly by a timer, whereas a serial interface would add latency to state changes.
+
+**Series resistance.** The filter, shunt and switch add 405 Ω. With the electrode model of the requirements, the amplitude error is as follows.
+
+| Configuration | Resistance | 1 kHz | 20 kHz |
+|:---|---:|---:|---:|
+| Filter bypassed | 185 Ω | 0.02 % | 1.4 % |
+| Filter fitted | 405 Ω | 0.05 % | 3.0 % |
+| Filter fitted, maximum switch resistance at 85 °C | 460 Ω | 0.05 % | 3.4 % |
+
+: Amplitude error due to the series resistance [C]
+
+**Limits of the current measurement.** The internal nodes of the INA826 shift the input upwards by about 0.8 V and saturate 0.1 V below the positive rail. The measurable current therefore decreases at high positive voltage:
+
+$$I_{max} \approx \frac{2\,(V_{+} - 0.9\ \mathrm{V} - V_{OUT})}{G\,R_{shunt}}$$
+
+At +3.5 V this gives 576 µA for a 5.0 V rail and 336 µA for a 4.75 V rail, sufficient for the 290 µA of the electrode model. **Above about +4 V, the measurement is no longer valid**, although the stimulation itself is unaffected. This is acceptable since the specified range is ±3.5 V, but the firmware must flag such samples.
+
+The ADC provides about 12 effective bits, i.e. 0.4 µA. The offset is equivalent to 0.5 µA typical and 1.8 µA maximum, and can be measured with both switches open. For a 35 µA peak at 1 kHz, the common-mode error (about 0.35 µA) is close to 1 %.
+
+**Fault condition.** If the output is shorted at high amplitude, the INA826 can saturate towards -5 V. About 10 mA then flows in the lower diode, which clamps near -0.4 V, slightly beyond the -0.3 V limit of the controller inputs. A larger resistor with a smaller capacitor, at constant corner frequency, should be considered before layout.
+
+\newpage
+
+# Summary of open points {.unnumbered}
+
+| No. | Open point | Proposed action |
+|:-:|:-------|:------|
+| 1 | Rail voltages at light load, ripple and inrush | Measure on the two converters before layout |
+| 2 | Offset drift of the bipolar stage | Choose between matched resistor arrays and calibration at 37 °C |
+| 3 | Mid-scale glitch, SINAD | Measure on an evaluation board (risks R1, R2) |
+| 4 | Current measurement above +4 V | Flag in firmware |
+| 5 | ADC input clamping in case of a short circuit | Revise R40/C53 and R44/C55 |
+| 6 | Crystal, green LEDs, USB connector | Select references satisfying the stated conditions |
+| 7 | Footprints, availability and prices | Check for each part before layout |
+
+: Open points {tbl-colwidths="[6,44,50]"}
+
+# Manufacturer documentation {.unnumbered}
+
+Local copies are stored in `designs/A-vitro2/datasheets/`, which is excluded from the repository because these documents are not freely redistributable.
+
+| Reference | Component | Manufacturer document |
+|:-|:--|:------|
+| U1 | USBLC6-2SC6 | [STMicroelectronics, USBLC6-2](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) |
+| U2 | ADuM3160 | [Analog Devices, ADuM3160, Rev. D](https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf) |
+| U3, U4 | TMR 0521, TMR 0510 | [Traco Power, TMR 2 series](https://www.tracopower.com/products/tmr2.pdf) |
+| U5 | AP2112K-3.3 | [Diodes Incorporated, AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) |
+| U6 | ISO6740F | [Texas Instruments, ISO674x, SLLSFJ6G](https://www.ti.com/lit/gpn/iso6740) |
+| U7 | 74LVC125 | [Texas Instruments, SN74LVC125A, SCAS290T](https://www.ti.com/lit/gpn/sn74lvc125a) |
+| U8 | STM32H743VIT6 | [STMicroelectronics, DS12110](https://www.st.com/resource/en/datasheet/stm32h743vi.pdf); [hardware guide AN4938](https://www.st.com/resource/en/application_note/an4938-getting-started-with-stm32h74xig-and-stm32h75xig-mcu-hardware-development-stmicroelectronics.pdf) |
+| U9 | DAC8812 | [Texas Instruments, DAC8812, SBAS349F](https://www.ti.com/lit/gpn/dac8812) |
+| U10, U11 | OPA2192 | [Texas Instruments, OPA2192, SBOS620E](https://www.ti.com/lit/gpn/opa2192) |
+| U12 | REF5040 | [Texas Instruments, REF50xx, SBOS410O](https://www.ti.com/lit/gpn/ref50) |
+| U13 | ADG612 | [Analog Devices, ADG611/612/613, Rev. A](https://www.analog.com/media/en/technical-documentation/data-sheets/ADG611_612_613.pdf) |
+| U14, U15 | INA826 | [Texas Instruments, INA826, SBOS562G](https://www.ti.com/lit/gpn/ina826) |
+| U16 | TLV9061 | [Texas Instruments, TLV9061, SBOS839N](https://www.ti.com/lit/gpn/tlv9061) |
+| D4, D5 | BAT54S | [Diodes Incorporated, BAT54/A/C/S, DS11005](https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf) |
+
+: Manufacturer documentation {tbl-colwidths="[12,24,64]"}
