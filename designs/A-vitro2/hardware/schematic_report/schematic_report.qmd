@@ -24,7 +24,7 @@ format:
 
 ## Scope and method {.unnumbered}
 
-This report describes the schematic of A-vitro2, a two-channel voltage-controlled stimulator for microelectrode arrays, and justifies each design choice. Sections 1 to 7 follow the numbering of the schematic windows. Requirement identifiers (OUT-1, PWR-2, etc.) refer to [`requirement.md`](../requirement.md), version 0.4.
+This report describes the schematic of A-vitro2, a two-channel voltage-controlled stimulator for microelectrode arrays, and justifies each design choice. Sections 1 to 7 follow the numbering of the schematic windows. Requirement identifiers (OUT-1, PWR-2, etc.) refer to [`requirement.md`](../requirement.md), version 0.5.
 
 The basis of each quantitative choice is identified as follows:
 
@@ -179,7 +179,7 @@ With $V_{REF}$ = 4.096 V, the range is ±4.096 V and the step is 125 µV. It cov
 | R37, R41, 220 Ω with C52, C54, 3.3 nF | First-order low-pass at 219 kHz. Bypassed by fitting 0 Ω and omitting the capacitor. | [C] |
 | R38, R42, 100 Ω shunt | 0.1 % of a 100 kΩ electrode, and permanently in circuit. Placed **before** the switch, so that the amplifier bias current (35 nA typical) never reaches an isolated electrode. | [D][C] |
 | U14, U15, INA826, gain 20.8 | At least 100 dB of common-mode rejection at 5 kHz for a gain of 10. Set by a single 2.49 kΩ resistor. Full scale of ±790 µA, compared with a 290 µA peak in the electrode model at 20 kHz. | [D][C] |
-| VMID = 1.65 V, buffered by U16, TLV9061 | Centres the bipolar current signal in the ADC range. VMID is also sampled, so that its error can be subtracted. | [A] |
+| VMID = 1.65 V, from R45 and R46 (10 kΩ, 0.1 %), buffered by U16, TLV9061 | Shifts the bipolar current signal into the 0 to 3.3 V range of the ADC: zero current gives 1.65 V. VMID follows the ADC reference, since both derive from +3.3VA, and is sampled so that its error can be subtracted. The 0.1 % tolerance limits the zero error to ±0.8 µA, against ±8 µA at 1 %. | [C] |
 | 470 Ω and 2.2 nF | Anti-aliasing corner at 154 kHz; 127 kHz combined with the INA826, above the 100 kHz required by CUR-6. | [C] |
 | D4, D5, BAT54S | The INA826 is powered at ±5 V and could drive the ADC beyond its limits; the diodes and the 470 Ω resistor clamp the signal. | [D] |
 | U13, ADG612 | Specified at ±5 V: 85 Ω typical, 115 Ω maximum, -0.5 pC typical injection and 0.1 nA maximum leakage at 25 °C. Four switches with independent parallel control, opening in 40 ns maximum. | [D] |
@@ -207,7 +207,7 @@ $$I_{max} \approx \frac{2\,(V_{+} - 0.9\ \mathrm{V} - V_{OUT})}{G\,R_{shunt}}$$
 
 At +3.5 V this gives 576 µA for a 5.0 V rail and 336 µA for a 4.75 V rail, sufficient for the 290 µA of the electrode model. **Above about +4 V, the measurement is no longer valid**, although the stimulation itself is unaffected. This is acceptable since the specified range is ±3.5 V, but the firmware must flag such samples.
 
-The ADC provides about 12 effective bits, i.e. 0.4 µA. The offset is equivalent to 0.5 µA typical and 1.8 µA maximum, and can be measured with both switches open. For a 35 µA peak at 1 kHz, the common-mode error (about 0.35 µA) is close to 1 %.
+The ADC provides about 12 effective bits, i.e. 0.4 µA. This is sufficient for monitoring. The offset of the INA826 is equivalent to 0.5 µA typical and 1.8 µA maximum. The total zero error is measured with the switches open, over the whole output range (CAL-1); the gain is calibrated on a known load (CAL-2). For a 35 µA peak at 1 kHz, the common-mode error (about 0.35 µA) is close to 1 %.
 
 **Fault condition.** If the output is shorted at high amplitude, the INA826 can saturate towards -5 V. About 10 mA then flows in the lower diode, which clamps near -0.4 V, slightly beyond the -0.3 V limit of the controller inputs. A larger resistor with a smaller capacitor, at constant corner frequency, should be considered before layout.
 

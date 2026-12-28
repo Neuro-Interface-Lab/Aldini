@@ -29938,25 +29938,25 @@
 		(dnp no)
 		(uuid "6c987f60-b9a6-572e-be82-d9595aa86d09")
 		(property "Reference" "R45"
-			(at 459.74 332.74 0)
+			(at 454.66 332.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "10k"
-			(at 459.74 335.28 0)
+		(property "Value" "10k 0.1%"
+			(at 454.66 335.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -43205,25 +43205,25 @@
 		(dnp no)
 		(uuid "eec32d27-90ec-5d36-9e43-28459e650381")
 		(property "Reference" "R46"
-			(at 459.74 350.52 0)
+			(at 454.66 350.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "10k"
-			(at 459.74 353.06 0)
+		(property "Value" "10k 0.1%"
+			(at 454.66 353.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"

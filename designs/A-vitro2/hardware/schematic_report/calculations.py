@@ -81,6 +81,9 @@ show("Current per 16-bit code", 3.3 / 65536 / G / Rs * 1e9, "nA")
 show("Current per effective LSB (12 bit ENOB)", 3.3 / 4096 / G / Rs * 1e6, "uA")
 show("Offset current, typical", (40 + 200 / G) / Rs, "uA")
 show("Offset current, maximum", (150 + 700 / G) / Rs, "uA")
+for tol in (0.01, 0.001):
+    show(f"Zero error from VMID divider, {tol:.1%} resistors",
+         3.3 / 4 * 2 * tol / G / Rs * 1e6, "uA")
 show("CMRR error at 3.5 V, 100 dB", 3.5e-5 / Rs * 1e6, "uA")
 fina, frc = 60e3 * 100 / G, 1 / (2 * pi * 470 * 2.2e-9)
 show("INA826 bandwidth at this gain (constant GBW)", fina / 1e3, "kHz")

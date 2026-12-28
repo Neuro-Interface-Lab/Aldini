@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Aldini |
 | **Device** | A-vitro2, two-channel voltage-controlled stimulator for microelectrode arrays |
-| **Version** | 0.4 (draft) |
+| **Version** | 0.5 (draft) |
 | **Date** | 28 December 2026 |
 | **Author** | F. Kolbl |
 
@@ -190,6 +190,22 @@ The isolation is functional, intended to break ground loops. It is not a safety 
 | MEC-6 | The enclosure should withstand wiping with 70 % ethanol. | P |
 | MEC-7 | Total dissipation should not exceed 1.5 W and should not raise the culture medium temperature by more than 0.5 °C. | P |
 
+### 4.10 Calibration
+
+Calibration is performed by firmware and host software; it requires no additional circuit on the device.
+
+| ID | Requirement | Status |
+|---|---|---|
+| CAL-1 | The zero error of the current measurement shall be calibrated with the output switches open. It should be recorded over the whole output voltage range, so that the static common-mode error is also corrected. | S |
+| CAL-2 | The stimulation voltage (gain and offset) and the current measurement (gain) shall be calibrated on a resistive load of accurately known value, e.g. 10 kΩ at ±3 V (about ±300 µA). | S |
+| CAL-3 | During CAL-2, the voltage shall be measured across the load and not inferred from the programmed value, because the on-resistance of the output switch (about 85 Ω) is not accurately known. | S |
+| CAL-4 | CAL-2 should be automated with an Analog Discovery 2 controlled from Python. The protocol, including the accuracy and input impedance of the instrument, remains to be defined. | P |
+| CAL-5 | Calibration should be performed at the operating temperature (37 °C), after thermal stabilisation. | P |
+| CAL-6 | Calibration coefficients should be stored in the non-volatile memory of the device. | P |
+| CAL-7 | No MEA shall be connected during CAL-2. CAL-1 may be performed with an MEA connected, since the outputs are in high impedance. | P |
+
+A current resolution of about 0.4 µA is sufficient, since the current measurement is intended for monitoring.
+
 ## 5. Design analysis
 
 ### 5.1 Electrode load and voltage control
@@ -314,6 +330,7 @@ The shunt can therefore remain permanently in circuit. The on-resistance of the 
 | V12 | Resistance between the isolated ground and the USB and SMA grounds; output noise with and without host and recording system connected | PWR-2, PWR-6 to PWR-8 |
 | V13 | Stimulation of an MEA in saline, without cells, with the complete wiring | System level |
 | V14 | Programming through the ST-LINK and through USB, without MEA; clock frequency measurement; LED operation and visibility, enclosure closed | CTL-7 to CTL-11 |
+| V15 | Zero calibration with open outputs, then calibration on a known load; residual voltage and current errors on a second load of different value | CAL-1 to CAL-7 |
 
 ## 8. References
 
