@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Aldini |
 | **Device** | A-vitro2, two-channel voltage-controlled stimulator for microelectrode arrays |
-| **Version** | 0.3 (draft) |
+| **Version** | 0.4 (draft) |
 | **Date** | 28 December 2026 |
 | **Author** | F. Kolbl |
 
@@ -131,6 +131,11 @@ Current samples are captured on demand in device memory during stimulation and t
 | CTL-4 | The maximum duration of a non-repeated waveform is not specified for this prototype. It shall be derived from the available memory and reported to the user (Section 5.3). | S |
 | CTL-5 | The host link shall be a USB connection exposing a virtual COM port. | S |
 | CTL-6 | The link shall be bidirectional: commands and waveforms to the device; status and current samples to the host. | S |
+| CTL-7 | The controller clock shall be derived from an external quartz crystal. | S |
+| CTL-8 | An internal ST-LINK connector (SWD) shall be provided for programming and debugging, in addition to USB. It need not be accessible to the end user. | S |
+| CTL-9 | The ST-LINK shall not be connected while an MEA is attached, because it ties the isolated ground to the ground of the PC (PWR-2). This warning shall appear on the schematic and should be marked on the board. | P |
+| CTL-10 | The device shall provide at least three surface-mount LEDs: power (red), status (green) and stimulation on (green). The two green LEDs shall be driven by the firmware and also be usable for debugging. | S |
+| CTL-11 | LED placement shall be defined together with the enclosure, so that all three remain visible when it is closed. | S |
 
 ### 4.6 Current measurement
 
@@ -275,7 +280,7 @@ An electrode impedance of 100 kΩ is a representative value at 1 kHz, but the im
 | Peak current at ±3.5 V | 35 µA | 290 µA |
 | Peak shunt voltage | 3.5 mV | 29 mV |
 
-The shunt can therefore remain permanently in circuit. The on-resistance of the output switch adds to these values. The shunt signal requires amplification before the ADC.
+The shunt can therefore remain permanently in circuit. The on-resistance of the output switch adds to these values: with the ADG612 (85 Ω typical at ±5 V [9]), the total series resistance is 405 Ω and the error at 20 kHz reaches 3.0 %. The shunt signal requires amplification before the ADC.
 
 ## 6. Technical risks
 
@@ -284,8 +289,8 @@ The shunt can therefore remain permanently in circuit. The on-resistance of the 
 | R1 | **Mid-scale glitch.** The specified 5 nV·s impulse (10 V reference) occurs at the major code transition, which corresponds to 0 V in bipolar operation. Scaled to this design, it represents about 4 nV·s at each zero crossing, i.e. up to about 6 mV peak after the RC filter, and a shorter, higher peak when the filter is bypassed. | Measure on an evaluation board; if necessary, shift the electrical zero away from the major transition. |
 | R2 | **Dynamic linearity.** The -105 dB THD in the datasheet is measured with an AC reference at fixed code, and does not describe waveform synthesis. | Measure SINAD at 1 and 20 kHz before board layout. |
 | R3 | **SPI timing.** Little margin remains at 1 MS/s on two channels. | Verify early the 50 MHz SPI clock, native 18-bit frames and chip-select timing on the STM32H743 (24-bit frames would exceed the available time); otherwise reduce the update rate. |
-| R4 | **Switch charge injection.** 5 pC on a 0.4 nF interface produces about 12 mV. | Select a low-injection switch (e.g. ADGS1212); characterise on an electrode model, including on-resistance, which is not specified by the manufacturer at ±5 V in the sources consulted. |
-| R5 | **Ground loops.** Any connection between the isolated ground and an external shield bypasses the isolation. | Isolate power, data and events together (PWR-2, PWR-7); verify with all cables connected. |
+| R4 | **Switch charge injection.** 5 pC on a 0.4 nF interface produces about 12 mV. | Use a low-injection switch: the ADG612 is selected (-0.5 pC typical, on-resistance specified at ±5 V, direct parallel control) [9]; characterise on an electrode model. |
+| R5 | **Ground loops.** Any connection between the isolated ground and an external shield or a debugging probe bypasses the isolation. | Isolate power, data and events together (PWR-2, PWR-7); restrict the use of the ST-LINK (CTL-9); verify with all cables connected. |
 | R6 | **Current sensing.** The small voltage across the shunt is superimposed on a common-mode signal of up to ±3.5 V; finite common-mode rejection may dominate the error. For the example of Section 5.7, a 1 % error requires about 100 dB at 1 kHz and 82 dB at 20 kHz. | Characterise with an open output; compare high-side sensing with sensing in the bath return, the latter being usable for one active channel at a time. |
 | R7 | **Heat and humidity.** Dissipation near the culture may cause heating and evaporation; condensation may cause leakage currents. | Limit controller clock frequency and supply losses; test in the incubator without cells. |
 | R8 | **Converter noise.** The TMR 0521 has 50 mV peak-to-peak ripple and a variable switching frequency (100 to 650 kHz) [7], which the optional RC filter attenuates only slightly. | LC filtering (PWR-9), separation of converters and front end on the board; measure the output spectrum with both converters loaded. |
@@ -308,6 +313,7 @@ The shunt can therefore remain permanently in circuit. The on-resistance of the 
 | V11 | Supply rails, ripple, start-up sequence, inrush and USB current under full load | PWR-1, PWR-3 to PWR-5, PWR-9 to PWR-11 |
 | V12 | Resistance between the isolated ground and the USB and SMA grounds; output noise with and without host and recording system connected | PWR-2, PWR-6 to PWR-8 |
 | V13 | Stimulation of an MEA in saline, without cells, with the complete wiring | System level |
+| V14 | Programming through the ST-LINK and through USB, without MEA; clock frequency measurement; LED operation and visibility, enclosure closed | CTL-7 to CTL-11 |
 
 ## 8. References
 
@@ -318,7 +324,8 @@ The shunt can therefore remain permanently in circuit. The on-resistance of the 
 5. Multi Channel Systems, *MEA2100-System Manual*, 2022. <https://www.multichannelsystems.com/sites/multichannelsystems.com/files/documents/manuals/MCS_MEA2100-System_Manual.pdf>
 6. Texas Instruments, *DAC8812 Datasheet*, SBAS349F, 2016. <https://www.ti.com/lit/gpn/dac8812>
 7. Traco Power, *TMR 2 Series Datasheet*. <https://www.tracopower.com/products/tmr2.pdf>
-8. Analog Devices, *ADuM3160 Datasheet*. <https://www.farnell.com/datasheets/2178195.pdf>
+8. Analog Devices, *ADuM3160 Datasheet*. <https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM3160.pdf>
+9. Analog Devices, *ADG611/ADG612/ADG613 Datasheet*, Rev. A. <https://www.analog.com/media/en/technical-documentation/data-sheets/ADG611_612_613.pdf>
 
 ---
 

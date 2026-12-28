@@ -24,7 +24,7 @@ format:
 
 ## Scope and method {.unnumbered}
 
-This report describes the schematic of A-vitro2, a two-channel voltage-controlled stimulator for microelectrode arrays, and justifies each design choice. Sections 1 to 7 follow the numbering of the schematic windows. Requirement identifiers (OUT-1, PWR-2, etc.) refer to [`requirement.md`](../requirement.md), version 0.3.
+This report describes the schematic of A-vitro2, a two-channel voltage-controlled stimulator for microelectrode arrays, and justifies each design choice. Sections 1 to 7 follow the numbering of the schematic windows. Requirement identifiers (OUT-1, PWR-2, etc.) refer to [`requirement.md`](../requirement.md), version 0.4.
 
 The basis of each quantitative choice is identified as follows:
 
@@ -101,7 +101,7 @@ Signals flow from the USB connector (top left) to the electrodes (bottom right).
 
 ![Window 4: microcontroller.](figures/window4.pdf){width=72%}
 
-**Function.** Store and play the waveforms, control the output states, generate the events, sample the current and communicate with the host (CTL-1 to CTL-6).
+**Function.** Store and play the waveforms, control the output states, generate the events, sample the current and communicate with the host (CTL-1 to CTL-7).
 
 | Choice | Justification | Basis |
 |:---|:-------------|:-:|
@@ -121,7 +121,7 @@ Signals flow from the USB connector (top left) to the electrodes (bottom right).
 
 ![Window 5: programming, reset and indicators.](figures/window5.pdf){width=80%}
 
-**Function.** Give access to the controller for development and display the state of the device.
+**Function.** Give access to the controller for development and display the state of the device (CTL-8 to CTL-11).
 
 | Choice | Justification | Basis |
 |:---|:-------------|:-:|
@@ -189,7 +189,7 @@ With $V_{REF}$ = 4.096 V, the range is ±4.096 V and the step is 125 µV. It cov
 
 : Design choices, window 7 {tbl-colwidths="[28,62,10]"}
 
-**ADG612 instead of ADGS1212.** `requirement.md` mentions the ADGS1212 as an example (risk R4). The ADG612 is preferred because its on-resistance is specified at ±5 V and its parallel inputs can be driven directly by a timer, whereas a serial interface would add latency to state changes.
+**ADG612 rather than ADGS1212.** The ADGS1212 was considered in earlier versions of the requirements (risk R4). The ADG612 is preferred because its on-resistance is specified at ±5 V and its parallel inputs can be driven directly by a timer, whereas a serial interface would add latency to state changes.
 
 **Series resistance.** The filter, shunt and switch add 405 Ω. With the electrode model of the requirements, the amplitude error is as follows.
 
