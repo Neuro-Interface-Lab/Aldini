@@ -214,7 +214,7 @@ A 20 kHz, ±3.5 V sine wave requires 0.44 V/µs, and a full 7 V step through the
 3. Multi Channel Systems, *Microelectrode Array (MEA) Manual*. <https://alascience.com/products/pdf/MEA_Manual.pdf>
 4. D. A. Wagenaar, J. Pine, S. M. Potter, "Real-time bidirectional communication with neuronal cultures," conference abstract, 2004. <https://people.biology.ucsd.edu/dwagenaa/abstracts/04-WPP3.html>
 5. Multi Channel Systems, *MEA2100-System Manual*, 2022. <https://www.multichannelsystems.com/sites/multichannelsystems.com/files/documents/manuals/MCS_MEA2100-System_Manual.pdf>
-6. Texas Instruments, *DAC8812 Datasheet*, SBAS349F, 2016. [Local copy](../datasheets/dac8812.pdf)
+6. Texas Instruments, *DAC8812 Datasheet*, SBAS349F, 2016. <https://www.ti.com/lit/gpn/dac8812>
 
 ---
 
