@@ -4,13 +4,13 @@
 |---|---|
 | **Project** | Aldini |
 | **Device** | A-vitro2, two-channel voltage-controlled stimulator for microelectrode arrays |
-| **Version** | 0.1 (draft) |
+| **Version** | 0.2 (draft) |
 | **Date** | 28 December 2026 |
 | **Author** | F. Kolbl |
 
 ## 1. Purpose
 
-This document defines the placement and routing rules of the A-vitro2 board, and the process used to apply and verify them. It complements [`requirement.md`](requirement.md) (version 0.6) and the [schematic report](schematic_report/schematic_report.pdf) (schematic revision 0.2).
+This document defines the placement and routing rules of the A-vitro2 board, and the process used to apply and verify them. It complements [`requirement.md`](requirement.md) (version 0.6) and the [schematic report](schematic_report/schematic_report.pdf) (schematic revision 0.3).
 
 The device operates in an incubator, close to the culture. The layout must therefore limit noise at the electrodes, heat transfer and leakage currents. Placement determines most of this performance; routing is largely automated.
 
@@ -81,14 +81,23 @@ Front view. The analogue area is on the back side.
 | FLP-1 | J1 and J7 shall be on the left 80 mm edge: J1 in the host area, J7 in the `GND` area. | [R] |
 | FLP-2 | J2 to J6 shall be on the upper 100 mm edge, and J8 on the right 80 mm edge. | [R] |
 | FLP-3 | U8 shall be oriented with pins 26 to 50 (SPI, ADC, LDAC) towards the analogue area and pins 51 to 75 (switch commands, events, USB) towards the barrier. | [C] |
-| FLP-4 | U3, U4, L1 and L2 shall be on the side opposite to J8. | [A] |
-| FLP-5 | No analogue component or track shall be placed under U3, U4, L1, L2, Y1 or the USB lines. | [A] |
-| FLP-6 | The analogue components should be at least 25 mm from U3, U4, L1 and L2. | [A] |
+| FLP-4 | U3, U4, L1 and L2 shall be on the side opposite to J8, with L3 and L4 in the host area near U3 and U4. | [A] |
+| FLP-5 | No analogue component or track shall be placed under U3, U4, L1 to L4, Y1 or the USB lines. | [A] |
+| FLP-6 | The analogue components should be at least 25 mm from U3, U4 and L1 to L4. | [A] |
 | FLP-7 | The front side facing the analogue area should carry only static or slow signals. | [A] |
 
 The offset required by FLP-5 and FLP-6 remains necessary despite the planes. At 100 kHz, the skin depth of copper is 0.21 mm, much more than the plane thickness: the planes attenuate electric fields effectively, but low-frequency magnetic fields only slightly.
 
-**Feasibility.** The footprints occupy about 28 cm², compared with 80 cm² per side. The upper edge is the most constrained: four SMA connectors at a 13 mm pitch and the ribbon connector require about 73 mm, out of 84 mm between the hole areas.
+**Feasibility.** The footprints occupy about 28 cm², compared with 80 cm² per side. The upper edge is the most constrained: four SMA connectors at a 13 mm pitch and the ribbon connector require about 73 mm, out of 84 mm between the hole areas. The right-angle ribbon connector is about 14 mm deep, i.e. 5 mm more than the vertical version, which sets the depth of the host area.
+
+### 4.1 Edge connectors
+
+| Connector | Part | Position |
+|---|---|---|
+| J2 to J5 | Kinghelm KH-SMA-KWE17-G, LCSC C530662 | Board edge 4 mm in front of the centre pin, as drawn in the footprint. The thread extends about 16 mm beyond the board, with its axis about 7 mm above it. |
+| J6 | HCTL HC-JN254-2-05-W, LCSC C5372873 | Front face aligned with the board edge |
+
+The threads pass through the enclosure wall and are secured by nuts. The board must therefore be inserted towards this wall during assembly.
 
 ## 5. Component placement
 
@@ -96,7 +105,7 @@ The offset required by FLP-5 and FLP-6 remains necessary despite the planes. At 
 
 | Area | Side | Components |
 |---|---|---|
-| Host | Front | J1 to J6, F1, U1, U5, U7, FB1, FB2, R1 to R4, R9 to R12, C1, C2, C5, C12, C17 to C20 |
+| Host | Front | J1 to J6, F1, U1, U5, U7, L3, L4, R1 to R4, R9 to R12, C1, C2, C5, C12, C17 to C20 |
 | Barrier | Front | U2, U3, U4, U6, C67 (not fitted) |
 | Power | Front | L1, L2, FB3, R7, R8, R49, C6 to C11, C13 to C16, J9 |
 | Digital | Front | U8, Y1, D1 to D3, SW1, SW2, J7, R5, R6, R13 to R27, C3, C4, C21 to C37 |
@@ -112,7 +121,7 @@ Test points shall be accessible when the board is mounted on its development sup
 |---|---|---|---|
 | PLC-1 | U1 | Next to J1, with a very short connection to `GND_USB`. | [D] |
 | PLC-2 | U2 | R3 to R6 close to U2. Total connection length of each bypass capacitor below 10 mm. | [D] |
-| PLC-3 | U3, U4 | C5 and C12 against the input pins; C6, C7 and C13 against the output pins. Minimum loop area. | [A] |
+| PLC-3 | U3, U4 | L3 and L4 against pin 2 (+Vin), then C5 and C12 on the supply side, returned to pin 1 by a short, wide connection. C6, C7 and C13 against the output pins. | [D][A] |
 | PLC-4 | U6 | C20 and C21 within 2 mm of the supply pins, on their respective sides. | [D] |
 | PLC-5 | U8 | One 100 nF capacitor per VDD/VSS pair, on the same side as U8 and as close as possible. C24 and C25 at the VCAP pins, C33 to C36 at VDDA and VREF+. | [D] |
 | PLC-6 | Y1 | As close as possible to pins 12 and 13, with a local ground area and no other signal nearby. | [D] |
@@ -203,7 +212,7 @@ The autorouter shall be prevented from using L2 and L3, the barrier, and the ana
 | CHK-2 | Copper distance between the two ground domains, on all layers | At least 5 mm, except listed pads |
 | CHK-3 | Overlap between `GND` and `GND_USB` | None |
 | CHK-4 | Tracks on L2 and L3 | None |
-| CHK-5 | Distance from the analogue components to U3, U4, L1 and L2 | Shortest distances listed; objective 25 mm |
+| CHK-5 | Distance from the analogue components to U3, U4 and L1 to L4 | Shortest distances listed; objective 25 mm |
 | CHK-6 | Length and layer of the summing nodes | Below 10 mm, L4 only, no via |
 | CHK-7 | Distance of decoupling capacitors to their pins | 2 mm for U6; list of distances for the others |
 | CHK-8 | Layer changes of SPI and LDAC | One at most, ground via adjacent |
@@ -223,10 +232,10 @@ The autorouter shall be prevented from using L2 and L3, the barrier, and the ana
 
 | No. | Open point | Consequence |
 |---|---|---|
-| 1 | SMA and ribbon connectors: the schematic uses vertical versions; right-angle versions are needed for a side exit | Depth of the host area |
-| 2 | Availability of U3 and U4 in the JLCPCB library | Assembly by JLCPCB or by hand |
-| 3 | The footprint used for U3 and U4 belongs to another Traco series. The pin pitch matches the TMR 2 drawing; the body outline remains to be checked | Placement near the barrier |
-| 4 | EMC filter recommended by Traco for the TMR 2 series, described in a separate note not yet consulted | Possible additional components |
+| 1 | Dedicated SMA footprint, drawn from the manufacturer drawing: to be checked against a real part before ordering | Assembly of J2 to J5 |
+| 2 | Low JLCPCB stock on 28 December 2026: 3 units of TMR 0521 (C7073547) and 8 of TMR 0510 (C6286549) | Early reservation, or assembly by hand |
+| 3 | The footprint used for U3 and U4 belongs to another Traco series. Pin order, pitch and orientation match the TMR 2 drawing; its outline is about 1 mm larger in each direction | None: conservative |
+| 4 | Effect of the input filter (L3, L4), whose capacitors are limited by the USB specification to less than the Traco recommendation [11] | Measurement on the prototype |
 | 5 | Filter values R40/C53 and R44/C55 (ADC protection in case of a short circuit) | Values only, same footprints |
 | 6 | Exact thickness of the ordered stack | USB track geometry |
 | 7 | Enclosure and visibility of the LEDs | Position of D1 to D3 |
@@ -244,6 +253,7 @@ The autorouter shall be prevented from using L2 and L3, the barrier, and the ana
 8. Traco Power, *TMR 2 Series Datasheet*. <https://www.tracopower.com/products/tmr2.pdf>
 9. JLCPCB, *PCB Manufacturing Capabilities*. <https://jlcpcb.com/capabilities/Capabilities>
 10. STMicroelectronics, *USBLC6-2 Datasheet*. <https://www.st.com/resource/en/datasheet/usblc6-2.pdf>
+11. Traco Power, *TMR 2 Series, EMI Consideration*, January 2024. <https://www.tracopower.com/sites/default/files/products/application_notes/tmr2_emc_consideration.pdf>
 
 ---
 

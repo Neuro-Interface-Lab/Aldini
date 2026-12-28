@@ -7,7 +7,7 @@
 	(title_block
 		(title "A-vitro2: two-channel MEA voltage stimulator")
 		(date "2026-12-28")
-		(rev "0.2")
+		(rev "0.3")
 		(company "Aldini - F. Kolbl")
 		(comment 1 "Implements hardware/requirement.md v0.6")
 		(comment 2 "Draft: component values to be confirmed at design review")
@@ -13049,7 +13049,7 @@
 		(uuid "218a0de8-339f-5289-929e-03cac86ed8a2")
 	)
 	(junction
-		(at 35.56 238.76)
+		(at 25.4 203.2)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "23790938-279e-50e5-812d-d1751737544a")
@@ -13151,7 +13151,7 @@
 		(uuid "43382105-bfc3-5a78-94db-51e3531090b3")
 	)
 	(junction
-		(at 39.37 203.2)
+		(at 35.56 238.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4585aa35-64fc-5da4-aecb-2f4535992cec")
@@ -13307,7 +13307,7 @@
 		(uuid "6b1e348c-f2a7-585c-83c1-485c78c4f46b")
 	)
 	(junction
-		(at 33.02 78.74)
+		(at 25.4 153.67)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6b83b399-872b-5b9b-a029-8bdea6e602d4")
@@ -13319,7 +13319,7 @@
 		(uuid "6defff76-0d3f-5efb-a889-64ef88a87d96")
 	)
 	(junction
-		(at 39.37 153.67)
+		(at 33.02 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "70318543-9f8d-5bf9-9243-ac79a09ff5f5")
@@ -15650,7 +15650,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 203.2) (xy 53.34 203.2)
+			(xy 43.18 203.2) (xy 53.34 203.2)
 		)
 		(stroke
 			(width 0)
@@ -15910,7 +15910,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 153.67) (xy 39.37 156.21)
+			(xy 25.4 153.67) (xy 25.4 156.21)
 		)
 		(stroke
 			(width 0)
@@ -16010,7 +16010,7 @@
 	)
 	(wire
 		(pts
-			(xy 19.05 203.2) (xy 22.86 203.2)
+			(xy 19.05 203.2) (xy 35.56 203.2)
 		)
 		(stroke
 			(width 0)
@@ -16840,7 +16840,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 203.2) (xy 39.37 205.74)
+			(xy 25.4 203.2) (xy 25.4 205.74)
 		)
 		(stroke
 			(width 0)
@@ -16940,7 +16940,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 153.67) (xy 53.34 153.67)
+			(xy 43.18 153.67) (xy 53.34 153.67)
 		)
 		(stroke
 			(width 0)
@@ -17510,7 +17510,7 @@
 	)
 	(wire
 		(pts
-			(xy 19.05 153.67) (xy 22.86 153.67)
+			(xy 19.05 153.67) (xy 35.56 153.67)
 		)
 		(stroke
 			(width 0)
@@ -20327,22 +20327,22 @@
 			(uuid "e34ce642-9f6d-5529-87d8-4e807f8c1138")
 		)
 		(pin "1"
-			(uuid "ff36ad72-c3ce-4f0c-b458-b29dd5dcb8bc")
+			(uuid "40830e9c-1fb0-49fa-bc0c-5255c1639253")
 		)
 		(pin "2"
-			(uuid "f99bfcfa-08f1-4c97-93fb-9d4a8de09d47")
+			(uuid "3fb6f687-a457-48a8-8eb1-bf7d6e83af76")
 		)
 		(pin "3"
-			(uuid "8e52e623-be68-4ce5-ab93-67066f9b599a")
+			(uuid "44c4f183-cecc-4415-9df7-e7634dc2432c")
 		)
 		(pin "5"
-			(uuid "6e35c4f1-25ab-41f3-85dc-fd015467d813")
+			(uuid "6d5a8c7c-1493-43fe-aae7-87766c25ce64")
 		)
 		(pin "6"
-			(uuid "95e1dcae-9d9e-40bf-99c0-4845bc86c532")
+			(uuid "c5e6fe25-d47c-41d4-a9b1-a317ab684350")
 		)
 		(pin "7"
-			(uuid "dd307208-9b40-4f3d-a9f3-8140f4d1206e")
+			(uuid "2b02985a-13a7-4293-aa45-84aa46a609db")
 		)
 		(instances
 			(project "A-vitro2"
@@ -21209,7 +21209,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDD")
-		(at 39.37 213.36 0)
+		(at 25.4 213.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21219,7 +21219,7 @@
 		(dnp no)
 		(uuid "0cce6e5d-d166-5c4b-9b4b-ffa570ed8873")
 		(property "Reference" "#PWR031"
-			(at 39.37 213.36 0)
+			(at 25.4 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21230,7 +21230,7 @@
 			)
 		)
 		(property "Value" "GND_USB"
-			(at 39.37 217.932 0)
+			(at 25.4 217.932 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21240,7 +21240,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 213.36 0)
+			(at 25.4 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21251,7 +21251,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 213.36 0)
+			(at 25.4 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21262,7 +21262,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 39.37 213.36 0)
+			(at 25.4 213.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22275,7 +22275,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134-10_Vertical"
+		(property "Footprint" "Aldini:SMA_Kinghelm_KH-SMA-KWE17-G_Horizontal"
 			(at 175.26 353.06 0)
 			(hide yes)
 			(show_name no)
@@ -22299,6 +22299,17 @@
 		)
 		(property "Description" ""
 			(at 175.26 353.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KH-SMA-KWE17-G"
+			(at 175.26 353.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24036,37 +24047,37 @@
 			(uuid "7512ca58-3ade-514c-9cb0-488f14cf0238")
 		)
 		(pin "1"
-			(uuid "06e88ce3-e048-475c-bcf7-8d9d1745c133")
+			(uuid "b5af55a0-02cf-4f90-981c-ad6f9b7e327e")
 		)
 		(pin "2"
-			(uuid "96548eab-73ee-4e19-8318-737ec93149cf")
+			(uuid "d1cb536a-fe88-4618-a44d-f881d1f55d20")
 		)
 		(pin "3"
-			(uuid "c8d6ba96-51d2-41f6-930e-131e7681f496")
+			(uuid "6a79c5e6-08d6-4c0a-bcbe-a0f5f495a8f4")
 		)
 		(pin "8"
-			(uuid "48d7c9b4-3007-4f40-b32d-e20af20e22f8")
+			(uuid "e6988c92-4815-4a35-b2b3-ba7c158e3f10")
 		)
 		(pin "9"
-			(uuid "936dc5eb-9c2c-4a35-b0f8-0a3b9da16c89")
+			(uuid "18e14a59-ea76-4547-86c5-37931df41120")
 		)
 		(pin "10"
-			(uuid "dfdead5e-dd1d-404a-a6a3-13665b3948f6")
+			(uuid "5e2520ca-1924-4477-b556-df6cadb6a075")
 		)
 		(pin "11"
-			(uuid "25da4bf5-158b-453e-80ea-79e2fa1d65de")
+			(uuid "78156bac-6b5b-4628-9601-2e3ceb669d45")
 		)
 		(pin "12"
-			(uuid "e28d36c0-4cca-4c84-82f8-64cdadbd86c2")
+			(uuid "7fce777d-db39-4863-a1d1-9d0a0f8fb628")
 		)
 		(pin "13"
-			(uuid "1a6aa388-d5ce-410c-845d-aa83cb5a5dc0")
+			(uuid "2a2c3526-e9e4-447e-b4ba-869a9dc6d08d")
 		)
 		(pin "7"
-			(uuid "c26c8c91-4ed7-46c7-b1cd-7db9657d6ee8")
+			(uuid "8c4de283-61c8-4cb8-bf49-1d3dd7e3cb4f")
 		)
 		(pin "14"
-			(uuid "e039f0da-7029-4f98-9296-3f4c0761e803")
+			(uuid "14abb117-6093-437a-82e5-264a0e8fbf5a")
 		)
 		(instances
 			(project "A-vitro2"
@@ -25486,40 +25497,40 @@
 			(uuid "10a88486-b5d6-521b-805f-5442019d1fb1")
 		)
 		(pin "1"
-			(uuid "8068ba78-c752-4a01-9df4-f291968c8828")
+			(uuid "64caae18-c0fd-4646-be9f-8a56d32b537d")
 		)
 		(pin "2"
-			(uuid "f504bcbe-66e0-46f9-a4ad-b53433440668")
+			(uuid "8851d543-d5bf-44bd-b45c-650986bdf7a4")
 		)
 		(pin "3"
-			(uuid "91563661-1f6c-401e-babf-27038c7cf82d")
+			(uuid "5c195025-f464-4090-9484-cc798bd55e72")
 		)
 		(pin "14"
-			(uuid "bfba0662-8d20-44fe-8acc-df4ab121bdfb")
+			(uuid "972e4c75-9b0d-4a0d-a894-01f1ead7c43a")
 		)
 		(pin "15"
-			(uuid "9ef0c718-b854-44cc-b259-82bddb64bb6c")
+			(uuid "e996075c-06fb-473f-86e4-55f40e8f8c09")
 		)
 		(pin "16"
-			(uuid "98a71a61-2abf-476c-9425-40e251a3760a")
+			(uuid "8fbf9d62-7f1f-4a01-bcdf-9ac984603d4f")
 		)
 		(pin "9"
-			(uuid "3bf80ce4-fe8a-457f-99a8-af7c57a7029e")
+			(uuid "8dcbc628-6939-4b28-bb44-3d1614ccfec4")
 		)
 		(pin "10"
-			(uuid "103e3a24-ef1c-4bcd-95fc-fdea6f73d5b9")
+			(uuid "425d41af-db35-4f90-b620-83cabe03e0a5")
 		)
 		(pin "11"
-			(uuid "0331e78d-98ec-41dd-b3b6-200dce6261be")
+			(uuid "c2c2197d-139b-422a-9ce2-8284ad794801")
 		)
 		(pin "6"
-			(uuid "c68e85df-c8cb-436c-8098-e8ce0a94fbcc")
+			(uuid "017c612c-0a14-4493-ac77-c082f01bba9f")
 		)
 		(pin "7"
-			(uuid "6baf01a4-4c25-4b8a-9a71-ac24d591ed48")
+			(uuid "02411937-7e8e-4141-aef7-563af14e0e4f")
 		)
 		(pin "8"
-			(uuid "badc3189-7532-4534-8105-87979f18a7a2")
+			(uuid "7e8091b8-a120-417e-b1c0-075dc8f2dbb5")
 		)
 		(instances
 			(project "A-vitro2"
@@ -26309,22 +26320,22 @@
 			(uuid "917d3e3d-b2df-5e4f-bb43-64b826cbab92")
 		)
 		(pin "1"
-			(uuid "62576c40-19e7-4307-be79-bb3659fa8bad")
+			(uuid "53b79127-62fe-448a-8af7-b2a8ea4568eb")
 		)
 		(pin "2"
-			(uuid "5b01f6f1-cee7-44e9-ac09-6ecd288dc8b6")
+			(uuid "061a098f-03a4-411c-bc37-04aab2e6f3fc")
 		)
 		(pin "3"
-			(uuid "678c8058-79c8-4db5-b55a-929d7f33e8da")
+			(uuid "63cae0c6-e114-4ea9-9abb-b147dd0d5743")
 		)
 		(pin "5"
-			(uuid "bd07bd5c-8bbb-4762-83d5-fbee682e5226")
+			(uuid "e2384c29-5f61-4bce-9488-fc285cc77dfe")
 		)
 		(pin "6"
-			(uuid "a2745f5e-b9ee-45ab-a24c-c501778dacea")
+			(uuid "be27610b-8662-4c6c-a679-904105d2e1e6")
 		)
 		(pin "7"
-			(uuid "b60ae6d5-c3f6-416c-b61c-522ee6cef89e")
+			(uuid "5a07672f-3d06-4bf0-8adc-2da13e868ef2")
 		)
 		(instances
 			(project "A-vitro2"
@@ -27200,19 +27211,19 @@
 			(uuid "32568463-4e37-5da0-8f5d-c57256cc7e4e")
 		)
 		(pin "5"
-			(uuid "2cd62705-6f4e-4dfb-a04a-3de4d2a880d6")
+			(uuid "3a9b8a7c-4ba3-4fb3-8b8b-239d866923e3")
 		)
 		(pin "6"
-			(uuid "c1a278e5-a4de-4c56-8af5-4dbbc0d46591")
+			(uuid "bd12d288-c958-4150-acbd-21ca25c722c8")
 		)
 		(pin "7"
-			(uuid "474628fc-6243-41de-adc2-8c6020e1cf09")
+			(uuid "df6db1e8-07ee-4ec3-a659-1ce7986a4fba")
 		)
 		(pin "4"
-			(uuid "5c2debba-e8e9-4504-885a-e88bb06f5af8")
+			(uuid "efa99e04-6992-43f5-9139-559b7ed6cded")
 		)
 		(pin "8"
-			(uuid "ddc61f03-e72f-44cf-8fd3-0d4bb4891995")
+			(uuid "8f47c374-0b5d-466f-b20f-f95d9b6705f1")
 		)
 		(instances
 			(project "A-vitro2"
@@ -27491,8 +27502,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead")
-		(at 26.67 203.2 90)
+		(lib_id "Device:L")
+		(at 39.37 203.2 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27501,8 +27512,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5469680b-03e1-59f7-bb62-146244074f09")
-		(property "Reference" "FB2"
-			(at 26.67 198.882 90)
+		(property "Reference" "L4"
+			(at 39.37 200.406 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27511,8 +27522,8 @@
 				)
 			)
 		)
-		(property "Value" "600R"
-			(at 26.67 207.518 90)
+		(property "Value" "2.2uH"
+			(at 39.37 206.121 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27521,8 +27532,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
-			(at 26.67 203.2 90)
+		(property "Footprint" "Inductor_SMD:L_APV_ANR4020"
+			(at 39.37 203.2 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27533,7 +27544,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 26.67 203.2 90)
+			(at 39.37 203.2 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27544,7 +27555,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 26.67 203.2 0)
+			(at 39.37 203.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27562,7 +27573,7 @@
 		(instances
 			(project "A-vitro2"
 				(path "/c1140a77-a26e-54cb-95dc-8c22d88435d1"
-					(reference "FB2")
+					(reference "L4")
 					(unit 1)
 				)
 			)
@@ -27831,7 +27842,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134-10_Vertical"
+		(property "Footprint" "Aldini:SMA_Kinghelm_KH-SMA-KWE17-G_Horizontal"
 			(at 175.26 330.2 0)
 			(hide yes)
 			(show_name no)
@@ -27855,6 +27866,17 @@
 		)
 		(property "Description" ""
 			(at 175.26 330.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KH-SMA-KWE17-G"
+			(at 175.26 330.2 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28270,7 +28292,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDD")
-		(at 39.37 163.83 0)
+		(at 25.4 163.83 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28280,7 +28302,7 @@
 		(dnp no)
 		(uuid "589e7780-43a1-5dd5-a7c0-91bc2572ad24")
 		(property "Reference" "#PWR022"
-			(at 39.37 163.83 0)
+			(at 25.4 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28291,7 +28313,7 @@
 			)
 		)
 		(property "Value" "GND_USB"
-			(at 39.37 168.402 0)
+			(at 25.4 168.402 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28301,7 +28323,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 163.83 0)
+			(at 25.4 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28312,7 +28334,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 163.83 0)
+			(at 25.4 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28323,7 +28345,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 39.37 163.83 0)
+			(at 25.4 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28741,19 +28763,19 @@
 			(uuid "3258e31e-816e-5fd5-aa60-db929ced6d77")
 		)
 		(pin "5"
-			(uuid "400e6093-61e6-44b1-af8c-5c1e9dfbba19")
+			(uuid "23d586ee-7116-4e74-b745-7b8001761fbf")
 		)
 		(pin "6"
-			(uuid "3ec677b6-8637-44da-8ae4-f361625ccc47")
+			(uuid "76aa0346-c08a-4cab-a323-8e83f433c196")
 		)
 		(pin "7"
-			(uuid "f2a0c8d2-6275-42ec-840b-f186a035a4b6")
+			(uuid "ac820741-16be-4bf6-b746-f1f5fdf45072")
 		)
 		(pin "4"
-			(uuid "98c5b6e1-9947-4d45-ac11-7d89f64c5ad3")
+			(uuid "55d73cb5-ef93-4240-8eba-72e2b602a5f0")
 		)
 		(pin "8"
-			(uuid "bba83932-02f6-4e0b-b774-83a8a7fa3594")
+			(uuid "11079959-bbc4-4588-8f9d-4896a0d08d19")
 		)
 		(instances
 			(project "A-vitro2"
@@ -29740,43 +29762,43 @@
 			(uuid "d43d512e-105f-5e6c-8867-fb67d7903dc0")
 		)
 		(pin "1"
-			(uuid "1e26d850-b7b5-4e4f-99ab-2683266507f0")
+			(uuid "39786692-8b22-4fa6-aadb-30c071f2110f")
 		)
 		(pin "2"
-			(uuid "146f7009-350a-4e2d-b30d-c33474a3da64")
+			(uuid "1e1caa30-a461-423c-aeb6-af204a4c7795")
 		)
 		(pin "3"
-			(uuid "8d6fe3cb-ca1c-4e5d-9a41-204c2a5c2f7a")
+			(uuid "ff21e6f1-8907-4583-9609-c1b36ae4f94b")
 		)
 		(pin "9"
-			(uuid "a5d7a348-13e0-4da8-a221-8394daae77ce")
+			(uuid "415a0713-f39b-4181-9bbc-05af9444fadc")
 		)
 		(pin "10"
-			(uuid "fbed73f3-4a2b-4300-8988-e5cc81e4f484")
+			(uuid "6c086cd0-c397-4557-b243-d6920be2f72e")
 		)
 		(pin "11"
-			(uuid "fef1904a-f843-45ca-8e06-db649d89393d")
+			(uuid "44f35b26-0f6c-4370-97b8-20bef3c9fd00")
 		)
 		(pin "6"
-			(uuid "bce2387e-e398-47a7-99c1-95bea5ab4fc5")
+			(uuid "f5bc1526-901a-4ebe-ae06-a44a4db0d8d4")
 		)
 		(pin "7"
-			(uuid "908b4647-2b86-4881-8a1f-e31586f4eed4")
+			(uuid "8a7a66ba-685d-453d-84b6-66a592d0ecad")
 		)
 		(pin "8"
-			(uuid "fde8f1ef-4556-4dfb-865c-c5ed77810f05")
+			(uuid "16e2f480-d3cb-4d81-be33-3a3bf7a864a8")
 		)
 		(pin "4"
-			(uuid "fa551bf4-de69-4b0b-931a-239a66a25ee5")
+			(uuid "7ec619c7-ac30-4c2f-af3c-7f803f49b9ad")
 		)
 		(pin "5"
-			(uuid "8a670f83-5553-4d28-8cd1-0713d9fe021c")
+			(uuid "134cf263-58a3-4486-90e5-9f368aca1947")
 		)
 		(pin "12"
-			(uuid "deeb2284-3649-4f77-aed9-72dd83bf888f")
+			(uuid "987cdcf7-dbf0-49a3-b83f-7a560e1157a5")
 		)
 		(pin "13"
-			(uuid "9b3803a3-6b47-4d15-ae7b-55da3c797ad5")
+			(uuid "1c607a90-07f0-44ad-9412-e2ad4701be51")
 		)
 		(instances
 			(project "A-vitro2"
@@ -31240,40 +31262,40 @@
 			(uuid "a2ebc896-71c7-53c9-9839-0069474c1e4c")
 		)
 		(pin "1"
-			(uuid "bda91913-c773-4aae-a317-cee740b1c42f")
+			(uuid "a692e7ab-b7c1-4ec1-8cc6-86ee2a989de7")
 		)
 		(pin "2"
-			(uuid "33f22cd7-f4e3-41bf-ab32-365ea3963c8c")
+			(uuid "2b2def9a-8774-446f-8152-2cfaaf93fee3")
 		)
 		(pin "3"
-			(uuid "36f8d6a3-bca1-4782-9b8d-df0bdfb641b7")
+			(uuid "96b51b59-85e0-4003-ba66-cbab5962a9e6")
 		)
 		(pin "4"
-			(uuid "9fb4ff30-987e-46a1-84b6-feb9d3a4816c")
+			(uuid "b3862e82-97cc-4155-bfb4-eee84c91ae4d")
 		)
 		(pin "5"
-			(uuid "a91616c8-1883-40a7-a08a-05d61dffccf0")
+			(uuid "6e73161c-6b57-4513-89f0-25b22c8f4b4c")
 		)
 		(pin "6"
-			(uuid "1c50ee00-f814-4642-a8cc-deac3d2babaf")
+			(uuid "050d38b7-bc3b-4ff9-90af-1b948e708606")
 		)
 		(pin "8"
-			(uuid "712e04e4-0a26-41c2-a947-f6aeb2f5e9bf")
+			(uuid "8ca0f6e4-f231-4933-8d49-2343e634deb2")
 		)
 		(pin "9"
-			(uuid "0f280d51-473e-4226-9f85-1450f7ae11a4")
+			(uuid "dd8dca53-6e83-4853-b37a-8e7ff3c724b2")
 		)
 		(pin "10"
-			(uuid "6362bd60-248a-4225-bdd2-2b3c8e49fbaf")
+			(uuid "2bf8d8bf-c2ac-456d-9936-e3f07797ebb7")
 		)
 		(pin "11"
-			(uuid "ec00cd27-a63d-40e2-989e-5d48b16b85e3")
+			(uuid "96783ec7-d0c1-4bce-a720-750d79854640")
 		)
 		(pin "12"
-			(uuid "4c0f443e-6a0d-4071-92ee-7b62836b2808")
+			(uuid "22e965ba-d937-46d5-ac23-41f2929e20c4")
 		)
 		(pin "13"
-			(uuid "0f00f26a-dc47-490e-9fb6-38bed334dce2")
+			(uuid "d376db11-ce65-44e6-9b5d-d35367a5e479")
 		)
 		(instances
 			(project "A-vitro2"
@@ -31370,43 +31392,43 @@
 			(uuid "cf7a7aba-0172-5b3e-9163-6f15af847ce7")
 		)
 		(pin "1"
-			(uuid "da0e6f05-855f-4d75-ab82-bc2c96b754e7")
+			(uuid "bf15a2b2-a838-451c-9509-75a96834f209")
 		)
 		(pin "2"
-			(uuid "9c386327-1228-4d06-b59d-8f15e6a13989")
+			(uuid "67c17f04-65cc-4a00-bcfd-92f4fcace7ef")
 		)
 		(pin "3"
-			(uuid "5e585b3b-2c7f-4e81-a764-4493d4284045")
+			(uuid "447a66d2-ba17-4e0e-9d7e-5c7f80ce9016")
 		)
 		(pin "14"
-			(uuid "c747faad-194d-4a00-af7f-a0a69859251d")
+			(uuid "0cab4a83-cb47-4919-bb57-7f361e042d8b")
 		)
 		(pin "15"
-			(uuid "64765272-36c9-44a1-8474-2c9d244b6592")
+			(uuid "1c1903e0-fc86-4938-8e96-833dff009131")
 		)
 		(pin "16"
-			(uuid "39e5322c-5ecc-4051-948c-c90d41635a99")
+			(uuid "e4038c51-adb4-44e5-a233-e5e7775523f8")
 		)
 		(pin "6"
-			(uuid "c04a05dd-74af-4dee-ac57-5ad08e937cd4")
+			(uuid "e27f00d7-b44e-41fc-a78b-28efed72ae76")
 		)
 		(pin "7"
-			(uuid "2b50f7da-a38e-42c9-9eea-8404f98d8400")
+			(uuid "ac86fda2-9083-4fce-aca8-e3ed4e1093f1")
 		)
 		(pin "8"
-			(uuid "8d1eb684-0ed9-4488-ac2d-fa6ae247b3be")
+			(uuid "60d63b42-efe0-405c-9d7c-a2102315b63c")
 		)
 		(pin "4"
-			(uuid "b2371bc9-626f-4d80-91ad-bc8fa06fe40e")
+			(uuid "c4d8ea07-cc2e-4c84-bc78-7636481b1ef1")
 		)
 		(pin "5"
-			(uuid "4da21118-1c7f-48c4-a26c-76ace73ff91b")
+			(uuid "86b6ebf1-079b-40bf-b25b-244a4145736e")
 		)
 		(pin "12"
-			(uuid "7d7d0a39-b623-4918-a476-5b542a6ec826")
+			(uuid "2029c7b5-dd37-45a2-8016-0ed36ceda5de")
 		)
 		(pin "13"
-			(uuid "99c471d6-1555-4e4d-8aad-a51e2fa3ad29")
+			(uuid "701f8005-bf3e-4a0f-aa80-7578819a26c0")
 		)
 		(instances
 			(project "A-vitro2"
@@ -34388,8 +34410,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead")
-		(at 26.67 153.67 90)
+		(lib_id "Device:L")
+		(at 39.37 153.67 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -34398,8 +34420,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "910218af-99ab-55f6-b624-4665212aeac2")
-		(property "Reference" "FB1"
-			(at 26.67 149.352 90)
+		(property "Reference" "L3"
+			(at 39.37 150.876 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34408,8 +34430,8 @@
 				)
 			)
 		)
-		(property "Value" "600R"
-			(at 26.67 157.988 90)
+		(property "Value" "2.2uH"
+			(at 39.37 156.591 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34418,8 +34440,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
-			(at 26.67 153.67 90)
+		(property "Footprint" "Inductor_SMD:L_APV_ANR4020"
+			(at 39.37 153.67 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34430,7 +34452,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 26.67 153.67 90)
+			(at 39.37 153.67 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34441,7 +34463,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 26.67 153.67 0)
+			(at 39.37 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34459,7 +34481,7 @@
 		(instances
 			(project "A-vitro2"
 				(path "/c1140a77-a26e-54cb-95dc-8c22d88435d1"
-					(reference "FB1")
+					(reference "L3")
 					(unit 1)
 				)
 			)
@@ -34783,7 +34805,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 39.37 209.55 0)
+		(at 25.4 209.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -34793,7 +34815,7 @@
 		(dnp no)
 		(uuid "95b8a6ff-1598-53da-8e32-e4c638832b3e")
 		(property "Reference" "C12"
-			(at 42.418 207.772 0)
+			(at 28.448 207.772 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34803,8 +34825,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uF"
-			(at 42.418 211.328 0)
+		(property "Value" "3.3uF"
+			(at 28.448 211.328 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34815,7 +34837,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 39.37 209.55 0)
+			(at 25.4 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34826,7 +34848,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 209.55 0)
+			(at 25.4 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34837,7 +34859,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 39.37 209.55 0)
+			(at 25.4 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35028,19 +35050,19 @@
 			(uuid "c6097d07-1ca7-539d-b98d-b2483a6fac85")
 		)
 		(pin "1"
-			(uuid "ab5dbc00-67c4-4e7e-9ca6-e148dd58c601")
+			(uuid "60144201-cfea-44ef-a2a4-4c1e16f56f61")
 		)
 		(pin "2"
-			(uuid "332ee964-f355-4435-89c4-6030db58ffc1")
+			(uuid "3e1e9ad2-5ed8-49f2-a9e2-1c9bc1edeb16")
 		)
 		(pin "3"
-			(uuid "cc9d9e9e-fed1-451c-9293-9f3fd44d9ccf")
+			(uuid "e58af044-8f30-4f79-8dbb-53a12e7339c8")
 		)
 		(pin "4"
-			(uuid "bf0e331e-b609-4600-8629-33fd43fe0f60")
+			(uuid "9056f143-e84c-4e75-abcc-d9570bc2542e")
 		)
 		(pin "8"
-			(uuid "366b7401-88cb-49b6-ad93-e5cf4e118b57")
+			(uuid "813dceb0-5996-4574-9b06-854c468fdf7d")
 		)
 		(instances
 			(project "A-vitro2"
@@ -36487,7 +36509,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134-10_Vertical"
+		(property "Footprint" "Aldini:SMA_Kinghelm_KH-SMA-KWE17-G_Horizontal"
 			(at 175.26 307.34 0)
 			(hide yes)
 			(show_name no)
@@ -36511,6 +36533,17 @@
 		)
 		(property "Description" ""
 			(at 175.26 307.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KH-SMA-KWE17-G"
+			(at 175.26 307.34 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36686,38 +36719,38 @@
 		(pin "3"
 			(uuid "d6513d93-d28b-5ff4-9c4b-c47c62a51b19")
 		)
-		(pin "14"
-			(uuid "2fc011f9-1090-4b5f-b4af-bb5e8ad6aa7b")
-		)
 		(pin "4"
-			(uuid "04814a7f-030c-40d3-bd0a-aede837ea770")
+			(uuid "ee2e9bf3-2909-439a-be2d-2403629c047c")
 		)
 		(pin "5"
-			(uuid "871afc26-9985-419a-9408-2d74096c0f55")
+			(uuid "c36ad4f6-32c7-4959-9fce-da4f4673337d")
 		)
 		(pin "6"
-			(uuid "939fd538-2cf6-428d-9cb4-2269d03d46f8")
+			(uuid "5100d1cd-0466-420e-9dc2-6e65cbb4a427")
 		)
 		(pin "8"
-			(uuid "8f604855-2f05-4759-aa7b-6166aa43206c")
+			(uuid "35ed05f8-3b69-4a31-96cd-b3746d513fbc")
 		)
 		(pin "9"
-			(uuid "6f1b0a07-2dc6-4a81-8a16-7d9cda452ce2")
+			(uuid "5c1a2f21-97a5-4eac-ad54-e6efad95390b")
 		)
 		(pin "10"
-			(uuid "6068c45d-bd54-4267-a0ad-563a9f7862d3")
+			(uuid "967bd321-f1aa-41b1-81d4-0a5ba49e9a6d")
 		)
 		(pin "11"
-			(uuid "8752ef1f-1487-423d-be9b-f29e63d6267e")
+			(uuid "4de7936d-e061-45b5-9a73-26c3ae4742c9")
 		)
 		(pin "12"
-			(uuid "d2fe0c60-38e9-4850-bea2-d53f2b2d6990")
+			(uuid "ee2bfcc3-6c2f-4379-b796-6e21961a0246")
 		)
 		(pin "13"
-			(uuid "96008da3-4dae-48d0-825d-a4f1baaa32b3")
+			(uuid "36441151-f3b0-4588-9432-f5ed9898aec2")
 		)
 		(pin "7"
-			(uuid "6278a923-593b-4293-9d51-e0fb0cea49b0")
+			(uuid "0277ee7f-c7ed-4e8c-9fa1-f87a4465294b")
+		)
+		(pin "14"
+			(uuid "8f71eddc-65af-4e05-b082-2331778b5bab")
 		)
 		(instances
 			(project "A-vitro2"
@@ -37187,37 +37220,37 @@
 			(uuid "506b0cc2-6684-52d6-8a08-426408ac4171")
 		)
 		(pin "1"
-			(uuid "7edd4233-846a-4bbd-b557-bd8638f4e963")
+			(uuid "3a7b0e5c-91a2-4869-bcc8-8dcea1f1c914")
 		)
 		(pin "2"
-			(uuid "97959fff-5be2-491f-a62d-f02dbaca888c")
+			(uuid "37d6a7c2-7a32-4ed7-9422-0db8de373726")
 		)
 		(pin "3"
-			(uuid "45d38081-0645-4aef-9eb7-33d48ca05ef7")
+			(uuid "f3783493-d0ff-4bfa-bfb7-37cb9bf7e12a")
 		)
 		(pin "4"
-			(uuid "952db633-f47d-44a7-ad93-43592b2c67f8")
+			(uuid "8ae5c534-7dcc-4663-8c62-a2e0b27d2476")
 		)
 		(pin "5"
-			(uuid "89f860c3-95e7-45b6-b742-9975153de370")
+			(uuid "0681a579-2445-4e0b-81d2-aab2e319cfe3")
 		)
 		(pin "6"
-			(uuid "360b2dd2-ab9d-42c0-b7bd-8691798ea5bc")
+			(uuid "5974ecc7-e02b-4df1-8b7a-5ff7dd3a7599")
 		)
 		(pin "8"
-			(uuid "c8348650-0e55-489f-ae13-dc14f7a0c873")
+			(uuid "fca3ad6b-3cbd-4867-8533-b0c8a7d0b538")
 		)
 		(pin "9"
-			(uuid "2a2ffa6b-4018-496b-b1b7-f47f4c2633e4")
+			(uuid "a1958407-1b3d-4888-9295-bae80b4579d6")
 		)
 		(pin "10"
-			(uuid "1da6fb84-8049-4120-b184-0733c473cb97")
+			(uuid "a84b198f-ea91-4012-b841-5610151b82e5")
 		)
 		(pin "7"
-			(uuid "a0cbd37c-4284-4b17-8ff0-5decaf4b17f5")
+			(uuid "15d02b0a-9ce0-41cc-832b-16b0c7f46ee5")
 		)
 		(pin "14"
-			(uuid "54c8c9dd-9188-4b4c-bb0f-ec51530587d3")
+			(uuid "c4101ded-a1ef-46a8-9a17-f74d8b56df8d")
 		)
 		(instances
 			(project "A-vitro2"
@@ -38407,37 +38440,37 @@
 			(uuid "bb4c30d6-6f0f-5b45-aa8e-4b8f63e0de2a")
 		)
 		(pin "1"
-			(uuid "3f1450a6-b4b3-46fa-aa11-3280edc04a73")
+			(uuid "f94ae7c7-437f-4433-bdb5-57fd2159f907")
 		)
 		(pin "2"
-			(uuid "0649d341-3fee-4d2b-b98d-269299a312bc")
+			(uuid "bb03548e-25fb-481a-9bf3-c3f181615412")
 		)
 		(pin "3"
-			(uuid "793553a8-7b8f-45a1-9acc-2385254baa23")
+			(uuid "b6102f22-3657-4d8a-ac46-131bea11da1b")
 		)
 		(pin "4"
-			(uuid "8149608f-2dce-4938-ab2f-61bc8056864f")
+			(uuid "1c417723-cdc5-466f-b4bf-3fc71de88a01")
 		)
 		(pin "5"
-			(uuid "cca0fad4-c1ba-470e-b459-228a424eaa4a")
+			(uuid "645ddc6c-e2a1-4299-a6ea-8b99593070b1")
 		)
 		(pin "6"
-			(uuid "ce796447-1341-428c-9780-3f13799e0233")
+			(uuid "e533f6a1-40b6-4552-808e-6cc2485b1fae")
 		)
 		(pin "11"
-			(uuid "004363e2-d558-4825-88b8-aa798c796ec1")
+			(uuid "b9706942-b097-4246-b91e-6a9e7f756691")
 		)
 		(pin "12"
-			(uuid "dd4463d7-1785-4c14-831b-ec3a508ce1ef")
+			(uuid "85da291f-ae5a-4b2d-a18c-a5419268250d")
 		)
 		(pin "13"
-			(uuid "ff2fe6a8-1252-4f1f-afc9-621dc12d4f5c")
+			(uuid "b5e2e300-5e61-4272-a527-87eaa01767dd")
 		)
 		(pin "7"
-			(uuid "409d239a-8500-4a7f-b547-f0ee7d551c23")
+			(uuid "16ea9755-c9e6-49b0-8d42-4a7938890ac0")
 		)
 		(pin "14"
-			(uuid "9564e9be-4e51-41d3-b5be-ae2540079cf7")
+			(uuid "724bf4ff-5bd3-4f80-a52a-ff2157216bfa")
 		)
 		(instances
 			(project "A-vitro2"
@@ -40497,7 +40530,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Horizontal"
 			(at 60.96 375.92 0)
 			(hide yes)
 			(show_name no)
@@ -40521,6 +40554,17 @@
 		)
 		(property "Description" ""
 			(at 60.96 375.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "HC-JN254-2-05-W"
+			(at 60.96 375.92 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40798,7 +40842,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 39.37 160.02 0)
+		(at 25.4 160.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -40808,7 +40852,7 @@
 		(dnp no)
 		(uuid "c975641d-a189-5f0d-975f-fee272cfba41")
 		(property "Reference" "C5"
-			(at 42.418 158.242 0)
+			(at 28.448 158.242 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40818,8 +40862,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uF"
-			(at 42.418 161.798 0)
+		(property "Value" "3.3uF"
+			(at 28.448 161.798 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -40830,7 +40874,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 39.37 160.02 0)
+			(at 25.4 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40841,7 +40885,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 160.02 0)
+			(at 25.4 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40852,7 +40896,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 39.37 160.02 0)
+			(at 25.4 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -41115,19 +41159,19 @@
 			(uuid "4554b9be-b83e-5e36-b5e3-4fd652ad5490")
 		)
 		(pin "1"
-			(uuid "2db6f562-7a5e-4330-92d7-5384500b3b73")
+			(uuid "22f95716-8eb0-4a0a-87a1-59f7d4d7e375")
 		)
 		(pin "2"
-			(uuid "93302d99-6125-4309-9463-77834077a3b7")
+			(uuid "a24d7160-fe56-49be-ac86-227629a89fbb")
 		)
 		(pin "3"
-			(uuid "0c568f27-cfd5-4ed2-bf73-675c1cac3e88")
+			(uuid "749cf362-0d46-456d-8d33-d332cf5d0269")
 		)
 		(pin "4"
-			(uuid "784e0e88-8ba6-4db0-9289-0189580a034b")
+			(uuid "9a5c1182-9f94-43a7-b534-7399d3a617e1")
 		)
 		(pin "8"
-			(uuid "0671dbdc-b4a1-42e4-886e-0c0bc51696f8")
+			(uuid "99309d93-0dba-4362-b24a-c53ebd39fcbd")
 		)
 		(instances
 			(project "A-vitro2"
@@ -41651,7 +41695,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132134-10_Vertical"
+		(property "Footprint" "Aldini:SMA_Kinghelm_KH-SMA-KWE17-G_Horizontal"
 			(at 175.26 284.48 0)
 			(hide yes)
 			(show_name no)
@@ -41675,6 +41719,17 @@
 		)
 		(property "Description" ""
 			(at 175.26 284.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KH-SMA-KWE17-G"
+			(at 175.26 284.48 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -44751,43 +44806,43 @@
 			(uuid "2766dc80-b522-5788-820c-0295aaae8fff")
 		)
 		(pin "14"
-			(uuid "28dd2106-f50e-4711-811e-191dbe42f83f")
+			(uuid "88b30d0a-83fe-43ff-87e0-dda79441a185")
 		)
 		(pin "15"
-			(uuid "6ba38d7b-00e7-4ad9-8df5-f7f12ee75d00")
+			(uuid "22c24a6d-d433-41f4-924a-c246e6c4d5ca")
 		)
 		(pin "16"
-			(uuid "7531d6f8-2035-4b54-b8bb-bb6fbedfad21")
+			(uuid "cfdac945-2576-44a6-b2c8-b4857155573c")
 		)
 		(pin "9"
-			(uuid "99be574d-ad1b-4683-943f-4bf8d8c10c0e")
+			(uuid "1d042134-f6f0-4ab3-aaaa-b214179b37dd")
 		)
 		(pin "10"
-			(uuid "5cb2be46-9c26-4461-8804-3082bec9edb6")
+			(uuid "8849b28f-079f-4506-a197-bd33144ec8e5")
 		)
 		(pin "11"
-			(uuid "d6f8d037-226e-423e-a4fa-4656e1b79cad")
+			(uuid "12b97606-081b-47af-bcd7-f31853f34c56")
 		)
 		(pin "6"
-			(uuid "702ed3f7-9960-4706-a6db-8417cea1f235")
+			(uuid "b4b17240-4bc5-46b1-8f79-986d3d11ed08")
 		)
 		(pin "7"
-			(uuid "5865d767-0f9b-4c80-aaed-53d6873486c1")
+			(uuid "8271f4a1-90f5-436e-8e2b-3acffec731a3")
 		)
 		(pin "8"
-			(uuid "dce9d607-9016-41dd-8e89-7024046f45a8")
+			(uuid "e7a2eda0-b0fa-4f20-9e76-943f6b97d277")
 		)
 		(pin "4"
-			(uuid "399aa248-63e1-4ed7-a66c-7dd17fe77ad4")
+			(uuid "a65a9132-182f-499d-b029-e11dde75faac")
 		)
 		(pin "5"
-			(uuid "3e688a53-bf8c-4d6d-9aee-2419b2db7674")
+			(uuid "db2ad1f8-e20e-4c0e-a4fc-bb14a006d87b")
 		)
 		(pin "12"
-			(uuid "4b36596e-556f-4bf6-8ddf-c25b01216944")
+			(uuid "6a569e8d-ba45-41c0-a52d-3332381c4d6b")
 		)
 		(pin "13"
-			(uuid "59029b34-22a7-4dff-8823-64c8a70ba6d6")
+			(uuid "fbba95bd-8d2a-4c09-b1ac-3c03e3c71a66")
 		)
 		(instances
 			(project "A-vitro2"
@@ -46060,43 +46115,43 @@
 			(uuid "b5dd493f-8e54-5e0b-9354-632221bf751d")
 		)
 		(pin "1"
-			(uuid "e3f42aa5-3cb8-4616-b562-85fe58389923")
+			(uuid "2349175a-f9a6-4dc3-a979-4aea70499b9d")
 		)
 		(pin "2"
-			(uuid "f3741faa-126c-480d-ac5a-c5d1c88b0493")
+			(uuid "3b9a9842-2e50-4000-8e04-581002180c45")
 		)
 		(pin "3"
-			(uuid "ed8bc2a1-2151-478e-b2be-fc6f02e3cb74")
+			(uuid "79c9de6c-c68c-4774-992d-907bdfc81fc8")
 		)
 		(pin "14"
-			(uuid "b8853816-4eeb-4794-8a12-8a97e87dfb3c")
+			(uuid "525dcfe4-b9cd-4376-b9c0-24fd6e9b5622")
 		)
 		(pin "15"
-			(uuid "22cd42ce-38a2-43af-9724-753ff045e1a1")
+			(uuid "b7e2c9a1-8860-455b-967e-7516f0dd3e07")
 		)
 		(pin "16"
-			(uuid "27baa044-38a5-4e4d-bc45-642cc5346fcf")
+			(uuid "2372ecac-2332-4ec7-bfbe-e60bed9d4782")
 		)
 		(pin "9"
-			(uuid "04301fc7-6b07-402f-946e-37c45c8c6d78")
+			(uuid "b041bba3-3169-4655-b069-49a9802d418d")
 		)
 		(pin "10"
-			(uuid "aed5024e-2753-47a4-b1f5-cdfe94b8506c")
+			(uuid "80ceb431-99f0-4511-b54e-be8e671aca90")
 		)
 		(pin "11"
-			(uuid "63a75b5c-812a-4e04-93cf-6390b107226e")
+			(uuid "37561a27-e1ff-4c6c-8f7b-c55d26d4bb5b")
 		)
 		(pin "4"
-			(uuid "31c668ab-1b35-48eb-ac0e-c59c99f36835")
+			(uuid "5f8b0d29-1c28-42cf-b5fe-1c0a8fbf8142")
 		)
 		(pin "5"
-			(uuid "6f89a96d-aba0-4fb3-8d40-4c57af90f9ca")
+			(uuid "b16f90cf-8a9c-4a4d-8b69-66e61b1fb530")
 		)
 		(pin "12"
-			(uuid "9b951e4a-4e84-4609-bd80-ec3f8d58fd98")
+			(uuid "3a40202f-0827-4ef0-99f9-38872e73ddd7")
 		)
 		(pin "13"
-			(uuid "b917702d-1dd6-4ca1-9066-47b22fbfe591")
+			(uuid "a936e33b-0e14-4ed9-90e2-0136871851fa")
 		)
 		(instances
 			(project "A-vitro2"

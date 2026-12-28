@@ -1,6 +1,6 @@
 ---
 title: "A-vitro2: Schematic Report"
-subtitle: "Block-by-block description and design justification, schematic revision 0.2"
+subtitle: "Block-by-block description and design justification, schematic revision 0.3"
 author: "F. Kolbl"
 date: "2026-12-28"
 format:
@@ -71,7 +71,8 @@ Signals flow from the USB connector (top left) to the electrodes (bottom right).
 | L1, L2 (22 µH) with C8, C9 (22 µF) | Corner at 7.2 kHz, i.e. 46 dB of attenuation at 100 kHz, the lowest converter switching frequency. The 50 mV peak-to-peak ripple would fall to about 0.3 mV. | [C] |
 | C10, C11 (47 µF) with R7, R8 (1 Ω) | Damping branch equal to the filter characteristic impedance (1 Ω). It limits resonance to 5.9 dB near 7 kHz. | [C] |
 | Capacitance per rail well below 470 µF | Maximum capacitive load of the TMR 0521; about 100 µF is fitted per rail. | [D] |
-| C5, C12, 2.2 µF | Total of 5.5 µF on VBUS, below the 10 µF allowed by USB 2.0 at connection (PWR-11). The initial 4.7 µF gave 10.5 µF. | [C] |
+| L3, L4, 2.2 µH, after C5, C12 | Input filter arranged as recommended by Traco: capacitor on the supply side, inductor at the converter input ([EMI note](https://www.tracopower.com/sites/default/files/products/application_notes/tmr2_emc_consideration.pdf)). It replaces a ferrite bead, which has little effect at the switching frequency (100 to 650 kHz). | [D] |
+| C5, C12, 3.3 µF | Total of 7.7 µF on VBUS, below the 10 µF allowed by USB 2.0 at connection (PWR-11). Traco specifies 10 µF per converter for EN 55032 class A, which would exceed this limit. Class A is therefore not claimed. | [D][C] |
 | U5, AP2112K-3.3 | Supplies only the host side of the event isolator. Stable with 1 µF ceramic capacitors. | [D] |
 | J9 with R49, 0 Ω | Terminal for the enclosure shield, connected to `GND` at a single point (PWR-12). Connecting it to `GND_USB` would surround the analogue stages with the noise of the PC ground. R49 can be removed or replaced for tests. | [A] |
 | C67, 1 nF, 2 kV, not fitted | Optional return path for the common-mode current injected by the converters, whose isolation capacitance reaches 200 pF each. It would reduce the current flowing through the bath, but also weaken the isolation at high frequency (PWR-13). | [D][A] |
@@ -79,7 +80,7 @@ Signals flow from the USB connector (top left) to the electrodes (bottom right).
 
 : Design choices, window 2 {tbl-colwidths="[28,62,10]"}
 
-**Points to verify.** The ±5 V rails will be lightly loaded, about 10 to 20 mA out of 200 mA. The datasheet guarantees 5 % cross regulation only for a 25 %/100 % load asymmetry, so the actual rail voltages must be measured. Converter inrush also includes the charge of the secondary capacitors, which the 10 µF criterion does not cover.
+**Points to verify.** The ±5 V rails will be lightly loaded, about 10 to 20 mA out of 200 mA. The datasheet guarantees 5 % cross regulation only for a 25 %/100 % load asymmetry, so the actual rail voltages must be measured. Converter inrush also includes the charge of the secondary capacitors, which the 10 µF criterion does not cover. The switching noise conducted to the USB cable must also be measured.
 
 # 3. Event outputs
 
@@ -93,7 +94,8 @@ Signals flow from the USB connector (top left) to the electrodes (bottom right).
 | Output side powered from the host side | The SMA shells are connected to `GND_USB`; a recording system therefore never touches the bath reference. | [A] |
 | U7, 74LVC125 | One buffer per output, ±50 mA absolute maximum per pin, compared with ±15 mA for the isolator. | [D] |
 | R9 to R12, 100 Ω | Limits the current of a shorted output to 33 mA and damps cable reflections. | [C] |
-| J6, 2 × 5 ribbon connector | One ground conductor beside each signal reduces crosstalk between events. | [A] |
+| J2 to J5, right-angle SMA | Long thread, fixed to the enclosure wall by a nut, so that cable forces are not applied to the board alone. | [A] |
+| J6, 2 × 5 right-angle ribbon connector | One ground conductor beside each signal reduces crosstalk between events. | [A] |
 
 : Design choices, window 3 {tbl-colwidths="[28,62,10]"}
 
