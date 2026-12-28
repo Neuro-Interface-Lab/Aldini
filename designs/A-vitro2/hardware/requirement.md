@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Aldini |
 | **Device** | A-vitro2, two-channel voltage-controlled stimulator for microelectrode arrays |
-| **Version** | 0.5 (draft) |
+| **Version** | 0.6 (draft) |
 | **Date** | 28 December 2026 |
 | **Author** | F. Kolbl |
 
@@ -175,6 +175,8 @@ Current samples are captured on demand in device memory during stimulation and t
 | PWR-9 | Each ±5 V rail should be filtered by an LC stage. The DAC logic supply and the 4.096 V reference should be derived from the filtered +5 V rail, and the ADC supply from a filtered 3.3 V rail. | P |
 | PWR-10 | The controller shall keep all DAC inputs low until the analogue +5 V rail is established. | P |
 | PWR-11 | Total USB current should not exceed 400 mA, and the inrush current shall comply with the USB specification. | P |
+| PWR-12 | A terminal shall be provided to connect a conductive shield, fitted inside the enclosure, to the isolated ground (bath reference) at a single point. The shield shall not contact the USB or SMA shells. | S |
+| PWR-13 | The board shall provide a position for a capacitor between the isolated and USB-side grounds, not fitted by default. | S |
 
 The isolation is functional, intended to break ground loops. It is not a safety barrier and does not qualify the device for use on human subjects.
 
@@ -189,6 +191,9 @@ The isolation is functional, intended to break ground loops. It is not a safety 
 | MEC-5 | Electronics should be protected against condensation, by conformal coating or a sealed enclosure. | P |
 | MEC-6 | The enclosure should withstand wiping with 70 % ethanol. | P |
 | MEC-7 | Total dissipation should not exceed 1.5 W and should not raise the culture medium temperature by more than 0.5 °C. | P |
+| MEC-8 | The board should measure 100 mm × 80 mm, with four holes for standoffs. | S |
+| MEC-9 | The USB and programming connectors shall be on one 80 mm edge, the event connectors on a 100 mm edge, and the stimulation outputs on the opposite 80 mm edge. | S |
+| MEC-10 | The front side should be assembled by the board manufacturer. The analogue stages, on the back side, should be suitable for hand soldering. | S |
 
 ### 4.10 Calibration
 
@@ -323,11 +328,11 @@ The shunt can therefore remain permanently in circuit. The on-resistance of the 
 | V5 | Switching between output states on an RC electrode model | BAL-1 to BAL-5 |
 | V6 | Event timing relative to the analogue output, for each configurable event | EVT-1 to EVT-8 |
 | V7 | Power cycling, USB disconnection, reset and forced firmware fault during stimulation | PRO-1 to PRO-3 |
-| V8 | Operation in the incubator for at least 24 h, with temperature logging in a dish of medium without cells | MEC-1 to MEC-7 |
+| V8 | Operation in the incubator for at least 24 h, with temperature logging in a dish of medium without cells | MEC-1 to MEC-10 |
 | V9 | Current measurement on calibrated resistive and RC loads, from DC to 20 kHz, over one and several periods; comparison of the output waveform with measurement active and inactive | CUR-1 to CUR-10 |
 | V10 | Host link: waveform upload, sample download and data integrity through the virtual COM port | CTL-2, CTL-5, CTL-6 |
 | V11 | Supply rails, ripple, start-up sequence, inrush and USB current under full load | PWR-1, PWR-3 to PWR-5, PWR-9 to PWR-11 |
-| V12 | Resistance between the isolated ground and the USB and SMA grounds; output noise with and without host and recording system connected | PWR-2, PWR-6 to PWR-8 |
+| V12 | Resistance between the isolated ground and the USB and SMA grounds, with the shield fitted; output noise with and without host and recording system connected | PWR-2, PWR-6 to PWR-8, PWR-12, PWR-13 |
 | V13 | Stimulation of an MEA in saline, without cells, with the complete wiring | System level |
 | V14 | Programming through the ST-LINK and through USB, without MEA; clock frequency measurement; LED operation and visibility, enclosure closed | CTL-7 to CTL-11 |
 | V15 | Zero calibration with open outputs, then calibration on a known load; residual voltage and current errors on a second load of different value | CAL-1 to CAL-7 |

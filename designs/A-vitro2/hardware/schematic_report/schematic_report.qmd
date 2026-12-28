@@ -1,6 +1,6 @@
 ---
 title: "A-vitro2: Schematic Report"
-subtitle: "Block-by-block description and design justification, schematic revision 0.1"
+subtitle: "Block-by-block description and design justification, schematic revision 0.2"
 author: "F. Kolbl"
 date: "2026-12-28"
 format:
@@ -24,7 +24,7 @@ format:
 
 ## Scope and method {.unnumbered}
 
-This report describes the schematic of A-vitro2, a two-channel voltage-controlled stimulator for microelectrode arrays, and justifies each design choice. Sections 1 to 7 follow the numbering of the schematic windows. Requirement identifiers (OUT-1, PWR-2, etc.) refer to [`requirement.md`](../requirement.md), version 0.5.
+This report describes the schematic of A-vitro2, a two-channel voltage-controlled stimulator for microelectrode arrays, and justifies each design choice. Sections 1 to 7 follow the numbering of the schematic windows. Requirement identifiers (OUT-1, PWR-2, etc.) refer to [`requirement.md`](../requirement.md), version 0.6.
 
 The basis of each quantitative choice is identified as follows:
 
@@ -36,7 +36,7 @@ Nothing in this report has been measured. The circuit has not been simulated in 
 
 ![Overview of the schematic. The two grounds are `GND` (isolated, bath reference) and `GND_USB` (host side).](figures/sheet.pdf){width=100%}
 
-Signals flow from the USB connector (top left) to the electrodes (bottom right). Only four components cross the isolation barrier: U2 (USB data), U3 and U4 (power) and U6 (events).
+Signals flow from the USB connector (top left) to the electrodes (bottom right). Only four components cross the isolation barrier: U2 (USB data), U3 and U4 (power) and U6 (events). A fifth position, C67, is not fitted.
 
 # 1. USB input and data isolation
 
@@ -73,6 +73,8 @@ Signals flow from the USB connector (top left) to the electrodes (bottom right).
 | Capacitance per rail well below 470 µF | Maximum capacitive load of the TMR 0521; about 100 µF is fitted per rail. | [D] |
 | C5, C12, 2.2 µF | Total of 5.5 µF on VBUS, below the 10 µF allowed by USB 2.0 at connection (PWR-11). The initial 4.7 µF gave 10.5 µF. | [C] |
 | U5, AP2112K-3.3 | Supplies only the host side of the event isolator. Stable with 1 µF ceramic capacitors. | [D] |
+| J9 with R49, 0 Ω | Terminal for the enclosure shield, connected to `GND` at a single point (PWR-12). Connecting it to `GND_USB` would surround the analogue stages with the noise of the PC ground. R49 can be removed or replaced for tests. | [A] |
+| C67, 1 nF, 2 kV, not fitted | Optional return path for the common-mode current injected by the converters, whose isolation capacitance reaches 200 pF each. It would reduce the current flowing through the bath, but also weaken the isolation at high frequency (PWR-13). | [D][A] |
 | FB3 with C15, C16 | Separates the ADC supply (+3.3VA) from the digital 3.3 V rail. | [A] |
 
 : Design choices, window 2 {tbl-colwidths="[28,62,10]"}
@@ -154,9 +156,11 @@ With $V_{REF}$ = 4.096 V, the range is ±4.096 V and the step is 125 µV. It cov
 |:---|:-------------|:-:|
 | U9, DAC8812, grade C | Two 16-bit channels, INL ±1 LSB, simultaneous update by LDAC, 0.5 µs settling. | [D] |
 | MSB pin at +5 V, RS pulled down | Start-up and reset at mid-scale, i.e. nominally 0 V. The pull-down keeps the DAC in reset until the firmware releases it. | [D] |
+| C51, 100 nF, with C65, 1 nF | TI strongly recommends both values, very close to the VDD pin. | [D] |
 | DAC supply at +5 V | Logic-high threshold of 2.4 V, compatible with direct 3.3 V drive. | [D] |
 | U12, REF5040 | 4.096 V, 0.05 % initial accuracy in high grade. Requires only 4.3 V, hence operation from the +5 V rail. The load is 2.5 mA, against 10 mA available. | [D][C] |
 | C43, 10 µF, with R36, 1 Ω | TI recommends 1 to 50 µF with an ESR of 1 to 1.5 Ω; a ceramic capacitor alone has too low an ESR. | [D] |
+| C66, 1 µF | High-frequency output capacitor recommended by TI in addition to C43. | [D] |
 | U10, U11, OPA2192 | Rail-to-rail output (110 mV from the rails at 10 kΩ), ±25 µV maximum offset at 25 °C, 10 MHz, 20 V/µs. One dual device per channel. | [D] |
 | C38, C40, 10 pF (I/V) | Within the 4 to 20 pF range recommended by TI. Phase margin of 57° and 0.8 dB of peaking, against 26° and 6.9 dB without the capacitor. | [D][C] |
 | C39, C41, 10 pF (bipolar) | Bandwidth of 1.1 MHz, i.e. 50 times the signal band, without peaking. | [C] |
