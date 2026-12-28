@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Aldini |
 | **Device** | A-vitro2, two-channel voltage-controlled stimulator for microelectrode arrays |
-| **Version** | 0.2 (draft) |
+| **Version** | 0.3 (draft) |
 | **Date** | 28 December 2026 |
 | **Author** | F. Kolbl |
 
@@ -25,13 +25,13 @@ A-vitro2 shall deliver two independent, synchronous, user-defined voltage wavefo
 
 ### 1.3 Experimental configuration
 
-- The electrodes are accessed at the MEA preamplifier, using Dupont-type jumper wires. The user selects the stimulated electrodes manually; the device performs no electrode multiplexing.
+- The electrodes are accessed at the MEA preamplifier, using Dupont-type jumper wires for the prototype version. The user selects the stimulated electrodes manually and the device performs no electrode multiplexing.
 - The stimulator is placed inside the incubator, at most 10 to 15 cm from the MEA, to limit lead length.
 - The host computer and the recording system remain outside the incubator.
 
 ### 1.4 Scope
 
-This version covers voltage-controlled stimulation *in vitro*. Current-controlled stimulation, neural recording, and any *in vivo* or human use are excluded.
+This version covers voltage-controlled stimulation *in vitro*. Neural recording is excluded from this design, and may be considered in other future versions to focus on closed-loop stimulation strategies.
 
 ## 2. Conventions
 
@@ -40,7 +40,7 @@ This version covers voltage-controlled stimulation *in vitro*. Current-controlle
 - **S** (specified): requirement set by the experimental need or by a design decision already made;
 - **P** (proposed): engineering value to be confirmed at design review.
 
-Unless stated otherwise, voltages are referred to the stimulator analogue ground, which is connected to the culture bath reference.
+Unless stated otherwise, voltages are referred to the stimulator isolated ground, which is connected to the culture bath reference.
 
 ## 3. System overview
 
@@ -52,7 +52,7 @@ Unless stated otherwise, voltages are referred to the stimulator analogue ground
   (Python) <--(2)-----|---|           |            |
                       |   |           |         I/V + bipolar stage
                       |   | STM32H743 |            |
-                      |   |           |         reconstruction filter
+                      |   |           |         (reconstruction filter)
                       |   |           |            |
                       |   |           |<--ADC-- current sensing
                       |   |           |            |
@@ -61,12 +61,14 @@ Unless stated otherwise, voltages are referred to the stimulator analogue ground
   system   <--(3)-----|---|           |
                       |   +-----------+
 
+  Isolation barrier: USB data and power, event outputs (Section 4.8)
+
   (1) USB virtual COM port: commands, waveforms
   (2) USB virtual COM port: status, stored current samples
   (3) 4 event outputs (SMA + ribbon)
 ```
 
-Current samples are captured in device memory during stimulation and transferred to the host afterwards; they are not streamed in real time.
+Current samples are captured on demand in device memory during stimulation and transferred to the host afterwards; they are not streamed in real time. The reconstruction filter, shown in parentheses, is a passive network that can be bypassed at assembly (Section 5.4).
 
 ## 4. Requirements
 
@@ -91,8 +93,10 @@ Current samples are captured in device memory during stimulation and transferred
 | DYN-4 | The update rate should reach 1 MS/s per channel with both channels active. | P |
 | DYN-5 | Both channels shall be updated simultaneously, through the common LDAC signal. | S |
 | DYN-6 | The inter-channel skew at the outputs should not exceed 100 ns. | P |
-| DYN-7 | The analogue -3 dB bandwidth should be 200 kHz, with a second-order low-pass response. | P |
+| DYN-7 | The reconstruction filter shall be a passive RC low-pass that can be bypassed at assembly, by fitting a 0 Ω resistor and leaving the capacitor unpopulated. | S |
 | DYN-8 | SINAD should be at least 80 dB at 1 kHz and 74 dB (12 effective bits) at 20 kHz, for a 7 V peak-to-peak sine wave in a 100 kHz measurement bandwidth. | P |
+| DYN-9 | When fitted, the filter should be first-order with a -3 dB frequency of about 200 kHz, e.g. 220 Ω and 3.3 nF. It should be placed upstream of the current-sensing shunt. | P |
+| DYN-10 | The output amplifier shall be stable in both filter configurations. | P |
 
 ### 4.3 Output states and charge balancing
 
@@ -132,14 +136,16 @@ Current samples are captured in device memory during stimulation and transferred
 
 | ID | Requirement | Status |
 |---|---|---|
-| CUR-1 | The device shall measure the output current of each channel and return the samples to the host. | S |
+| CUR-1 | The device shall be able to measure the output current of each channel and return the samples to the host. | S |
 | CUR-2 | Real-time streaming is not required. Samples shall be stored in device memory and transferred on request. | S |
-| CUR-3 | The user shall be able to select the acquisition window as one or several stimulation periods. | S |
+| CUR-3 | Current measurement shall be started on demand, by software command, for a determined duration, set as one or several stimulation periods. It shall be inactive otherwise. | S |
 | CUR-4 | The first acquired period should also be selectable, so that steady state can be observed after a given number of repetitions. | P |
 | CUR-5 | Current sampling should be synchronous with the DAC update, at up to 1 MS/s per channel, both channels being sampled simultaneously. | P |
 | CUR-6 | The measurement bandwidth should be at least 100 kHz, with an anti-aliasing filter. | P |
 | CUR-7 | The on-chip 16-bit ADCs should be used for this prototype, subject to characterisation of their effective resolution. | P |
-| CUR-8 | It should be possible to bypass the sensing element without affecting stimulation. | P |
+| CUR-8 | The shunt resistor shall remain permanently in series with the output. Its value shall be negligible compared with the electrode impedance. | S |
+| CUR-9 | The shunt value should not exceed 100 Ω. | P |
+| CUR-10 | Stimulation shall not depend on current measurement: starting, stopping or omitting a measurement shall not alter the output waveform. | P |
 
 ### 4.7 Protection
 
@@ -148,9 +154,26 @@ Current samples are captured in device memory during stimulation and transferred
 | PRO-1 | At power-up, on reset, and on firmware fault, no stimulation shall reach the electrodes. | P |
 | PRO-2 | The DAC shall reset to mid-scale (0 V output), using its MSB and RS pins. | P |
 | PRO-3 | The user shall be able to set an amplitude limit below ±3.5 V, enforced by the firmware. | P |
-| PRO-4 | The galvanic isolation strategy shall cover the host link, the power supply and the event outputs together. | P |
 
-### 4.8 Mechanical and environmental
+### 4.8 Power supply and isolation
+
+| ID | Requirement | Status |
+|---|---|---|
+| PWR-1 | The device shall be powered only from the 5 V supply of the USB connection to the host. All other supply voltages shall be generated internally. | S |
+| PWR-2 | The device shall be galvanically isolated at the USB input, for both power and data. The controller, converters and front end shall share the same isolated ground, tied to the bath reference. | S |
+| PWR-3 | The analogue front end shall be supplied with ±5 V, generated by a Traco Power isolated DC/DC converter. | S |
+| PWR-4 | The ±5 V converter should be the TMR 0521 (regulated, ±200 mA, no minimum load). | P |
+| PWR-5 | The 3.3 V supply of the controller should be generated by a second isolated converter, e.g. the TMR 0510 (500 mA). | P |
+| PWR-6 | The USB data lines should be isolated by a full-speed isolator, e.g. the ADuM3160 [8]. | P |
+| PWR-7 | The event outputs shall be isolated from the bath reference, so that connecting a recording system does not bypass PWR-2. | S |
+| PWR-8 | The output side of the event isolators should be supplied from the USB side. SMA shells shall not contact the isolated ground. | P |
+| PWR-9 | Each ±5 V rail should be filtered by an LC stage. The DAC logic supply and the 4.096 V reference should be derived from the filtered +5 V rail, and the ADC supply from a filtered 3.3 V rail. | P |
+| PWR-10 | The controller shall keep all DAC inputs low until the analogue +5 V rail is established. | P |
+| PWR-11 | Total USB current should not exceed 400 mA, and the inrush current shall comply with the USB specification. | P |
+
+The isolation is functional, intended to break ground loops. It is not a safety barrier and does not qualify the device for use on human subjects.
+
+### 4.9 Mechanical and environmental
 
 | ID | Requirement | Status |
 |---|---|---|
@@ -196,39 +219,95 @@ USB full speed (12 Mbit/s) cannot stream both channels at 1 MS/s, which would re
 
 ### 5.4 Reconstruction filter
 
-At 1 MS/s, the first image of a 20 kHz sine wave lies at 980 kHz. The zero-order hold attenuates it by 34 dB and a second-order 200 kHz Butterworth filter by a further 28 dB, i.e. 61 dB in total. The corresponding 10-90 % rise time is 1.7 µs and the 1 % settling time 5.2 µs, compared with a 25 µs phase for a 20 kHz biphasic square wave. Attenuation at 20 kHz is negligible (< 0.01 dB).
+The filter is not essential for stimulation: the residual images lie far above the stimulation band. It is therefore reduced to an optional passive RC network. At 1 MS/s, the first image of a 20 kHz sine wave lies at 980 kHz:
+
+| Configuration | Image attenuation at 980 kHz | Attenuation at 20 kHz |
+|---|---|---|
+| Bypassed (0 Ω, no capacitor) | 34 dB (zero-order hold only) | < 0.01 dB |
+| 220 Ω, 3.3 nF (219 kHz) | 47 dB | 0.04 dB |
+
+With the filter fitted, the 10-90 % rise time is 1.6 µs and the 1 % settling time 3.3 µs, compared with a 25 µs phase for a 20 kHz biphasic square wave. These values exclude the amplifier response, which alone sets the edges when the filter is bypassed.
+
+The filter resistor is in series with the electrode and adds to the shunt (Section 5.7). A lower value reduces this error but increases the peak current drawn from the amplifier, which reaches about 32 mA for an ideal 7 V step into 220 Ω and 3.3 nF.
 
 ### 5.5 Amplifier requirements
 
-A 20 kHz, ±3.5 V sine wave requires 0.44 V/µs, and a full 7 V step through the filter about 4 V/µs. The dominant constraint on the I/V amplifier is therefore settling and stability with the code-dependent DAC output capacitance, rather than slew rate.
+A 20 kHz, ±3.5 V sine wave requires 0.44 V/µs, and an ideal 7 V step through the RC filter up to about 10 V/µs at the filter output. The dominant constraint on the I/V amplifier is therefore settling and stability with the code-dependent DAC output capacitance, rather than slew rate.
+
+### 5.6 Supply architecture and power budget
+
+```
+ USB side                    |  isolated side (ground = bath reference)
+                             |
+ USB 5 V --+-- TMR 0521 -----|--> LC filters --> +/-5 V analogue:
+           |                 |                   amplifiers, switches,
+           |                 |                   reference, DAC (+5 V)
+           +-- TMR 0510 -----|--> 3.3 V: controller, logic
+           |                 |      +--> filter --> 3.3 V analogue: ADC
+           +-- supply of USB-side isolator circuits
+                             |
+ USB data ---- ADuM3160 -----|--> controller USB full speed
+ Events   <--- isolator -----|--- controller timers
+```
+
+The DAC8812 operates from 2.7 to 5.5 V and does not require a 3.3 V supply. With a 5 V supply its logic-high threshold is 2.4 V, so it can be driven directly by the 3.3 V controller [6]. However, its logic inputs must not exceed its supply by more than 0.3 V, hence PWR-10. The bipolar mid-point is derived from the 4.096 V reference and requires no additional rail.
+
+With ±5 V rails, the headroom is 1.5 V at ±3.5 V and 0.9 V at the ±4.096 V full scale. Amplifiers with rail-to-rail outputs are therefore required.
+
+| Load | Assumption | USB-side power |
+|---|---|---|
+| Controller and 3.3 V logic | 0.66 W at 76 % efficiency | 0.87 W |
+| Analogue front end | ±20 mA, 0.20 W at 50 % efficiency (light load) | 0.40 W |
+| Isolators and event outputs | 20 mA at 5 V | 0.10 W |
+| **Total** | | **about 1.4 W (275 mA)** |
+
+These are estimates, to be replaced by measurements. The margin with respect to MEC-7 (1.5 W) is small and is dominated by the controller clock frequency.
+
+### 5.7 Current sensing and series resistance
+
+An electrode impedance of 100 kΩ is a representative value at 1 kHz, but the impedance decreases with frequency towards the spreading resistance. With the model of Section 5.1 (100 kΩ at 1 kHz, $R_s$ = 11 kΩ, $C$ = 1.6 nF) and a 100 Ω shunt:
+
+| | 1 kHz | 20 kHz |
+|---|---|---|
+| Electrode impedance | 100 kΩ | 12 kΩ |
+| Amplitude error due to the shunt | 0.01 % | 0.8 % |
+| Amplitude error due to the shunt and a 220 Ω filter resistor | 0.04 % | 2.4 % |
+| Peak current at ±3.5 V | 35 µA | 290 µA |
+| Peak shunt voltage | 3.5 mV | 29 mV |
+
+The shunt can therefore remain permanently in circuit. The on-resistance of the output switch adds to these values. The shunt signal requires amplification before the ADC.
 
 ## 6. Technical risks
 
 | ID | Risk | Mitigation |
 |---|---|---|
-| R1 | **Mid-scale glitch.** The specified 5 nV·s impulse (10 V reference) occurs at the major code transition, which corresponds to 0 V in bipolar operation. Scaled to this design, it represents about 2 mV peak after filtering at each zero crossing. | Measure on an evaluation board; if necessary, shift the electrical zero away from the major transition. |
+| R1 | **Mid-scale glitch.** The specified 5 nV·s impulse (10 V reference) occurs at the major code transition, which corresponds to 0 V in bipolar operation. Scaled to this design, it represents about 4 nV·s at each zero crossing, i.e. up to about 6 mV peak after the RC filter, and a shorter, higher peak when the filter is bypassed. | Measure on an evaluation board; if necessary, shift the electrical zero away from the major transition. |
 | R2 | **Dynamic linearity.** The -105 dB THD in the datasheet is measured with an AC reference at fixed code, and does not describe waveform synthesis. | Measure SINAD at 1 and 20 kHz before board layout. |
 | R3 | **SPI timing.** Little margin remains at 1 MS/s on two channels. | Verify early the 50 MHz SPI clock, native 18-bit frames and chip-select timing on the STM32H743 (24-bit frames would exceed the available time); otherwise reduce the update rate. |
-| R4 | **Switch charge injection.** 5 pC on a 0.4 nF interface produces about 12 mV. | Select a low-injection switch (e.g. ADGS1212); characterise on an electrode model. |
-| R5 | **Ground loops.** SMA shields connected to a recording system may bypass isolation provided on the host link. | Treat all external connections in a single grounding scheme (PRO-4). |
-| R6 | **Current sensing.** The small voltage across the shunt is superimposed on a common-mode signal of up to ±3.5 V; finite common-mode rejection at 20 kHz may dominate the error. | Characterise with an open output; compare high-side sensing with sensing in the bath return, the latter being usable for one active channel at a time. |
+| R4 | **Switch charge injection.** 5 pC on a 0.4 nF interface produces about 12 mV. | Select a low-injection switch (e.g. ADGS1212); characterise on an electrode model, including on-resistance, which is not specified by the manufacturer at ±5 V in the sources consulted. |
+| R5 | **Ground loops.** Any connection between the isolated ground and an external shield bypasses the isolation. | Isolate power, data and events together (PWR-2, PWR-7); verify with all cables connected. |
+| R6 | **Current sensing.** The small voltage across the shunt is superimposed on a common-mode signal of up to ±3.5 V; finite common-mode rejection may dominate the error. For the example of Section 5.7, a 1 % error requires about 100 dB at 1 kHz and 82 dB at 20 kHz. | Characterise with an open output; compare high-side sensing with sensing in the bath return, the latter being usable for one active channel at a time. |
 | R7 | **Heat and humidity.** Dissipation near the culture may cause heating and evaporation; condensation may cause leakage currents. | Limit controller clock frequency and supply losses; test in the incubator without cells. |
+| R8 | **Converter noise.** The TMR 0521 has 50 mV peak-to-peak ripple and a variable switching frequency (100 to 650 kHz) [7], which the optional RC filter attenuates only slightly. | LC filtering (PWR-9), separation of converters and front end on the board; measure the output spectrum with both converters loaded. |
+| R9 | **Low USB voltage.** The DC/DC converters require at least 4.5 V at their input. | Use a short cable and a direct host port, low-drop input protection; measure the input voltage at full load. |
 
 ## 7. Verification
 
 | Test | Method | Requirements |
 |---|---|---|
 | V1 | Static transfer function and offset, both channels | OUT-3 to OUT-5 |
-| V2 | Spectral analysis of 1 and 20 kHz sine waves, and frequency response | DYN-1, DYN-7, DYN-8 |
-| V3 | Biphasic square wave with 25 µs phases, on resistive and capacitive loads | OUT-2, OUT-6, DYN-4 |
+| V2 | Spectral analysis of 1 and 20 kHz sine waves, and frequency response, with the filter fitted and bypassed | DYN-1, DYN-7 to DYN-9 |
+| V3 | Biphasic square wave with 25 µs phases, on resistive and capacitive loads, with the filter fitted and bypassed | OUT-2, OUT-6, DYN-4, DYN-10 |
 | V4 | Identical step on both channels, delay measurement | OUT-1, DYN-5, DYN-6 |
 | V5 | Switching between output states on an RC electrode model | BAL-1 to BAL-5 |
 | V6 | Event timing relative to the analogue output, for each configurable event | EVT-1 to EVT-8 |
-| V7 | Power cycling, reset and forced firmware fault during stimulation | PRO-1 to PRO-3 |
+| V7 | Power cycling, USB disconnection, reset and forced firmware fault during stimulation | PRO-1 to PRO-3 |
 | V8 | Operation in the incubator for at least 24 h, with temperature logging in a dish of medium without cells | MEC-1 to MEC-7 |
-| V9 | Current measurement on calibrated resistive and RC loads, from DC to 20 kHz, over one and several periods | CUR-1 to CUR-8 |
+| V9 | Current measurement on calibrated resistive and RC loads, from DC to 20 kHz, over one and several periods; comparison of the output waveform with measurement active and inactive | CUR-1 to CUR-10 |
 | V10 | Host link: waveform upload, sample download and data integrity through the virtual COM port | CTL-2, CTL-5, CTL-6 |
-| V11 | Stimulation of an MEA in saline, without cells, with the complete wiring | System level |
+| V11 | Supply rails, ripple, start-up sequence, inrush and USB current under full load | PWR-1, PWR-3 to PWR-5, PWR-9 to PWR-11 |
+| V12 | Resistance between the isolated ground and the USB and SMA grounds; output noise with and without host and recording system connected | PWR-2, PWR-6 to PWR-8 |
+| V13 | Stimulation of an MEA in saline, without cells, with the complete wiring | System level |
 
 ## 8. References
 
@@ -238,6 +317,8 @@ A 20 kHz, ±3.5 V sine wave requires 0.44 V/µs, and a full 7 V step through the
 4. D. A. Wagenaar, J. Pine, S. M. Potter, "Real-time bidirectional communication with neuronal cultures," conference abstract, 2004. <https://people.biology.ucsd.edu/dwagenaa/abstracts/04-WPP3.html>
 5. Multi Channel Systems, *MEA2100-System Manual*, 2022. <https://www.multichannelsystems.com/sites/multichannelsystems.com/files/documents/manuals/MCS_MEA2100-System_Manual.pdf>
 6. Texas Instruments, *DAC8812 Datasheet*, SBAS349F, 2016. <https://www.ti.com/lit/gpn/dac8812>
+7. Traco Power, *TMR 2 Series Datasheet*. <https://www.tracopower.com/products/tmr2.pdf>
+8. Analog Devices, *ADuM3160 Datasheet*. <https://www.farnell.com/datasheets/2178195.pdf>
 
 ---
 
