@@ -16,3 +16,6 @@ fp-info-cache
 **/schematic_report/.quarto/
 **/schematic_report/.gitignore
 **/schematic_report/schematic_report.tex
+
+# Board construction: generated files
+**/layout/build/

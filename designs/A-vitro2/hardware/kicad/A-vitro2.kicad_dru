@@ -1,0 +1,34 @@
+(version 1)
+# Written by layout/build_board.py: see Place_and_route.md, GND-3.
+(rule "Isolation barrier: 5 mm between host and bath conductors"
+  (condition "(A.NetName == 'GND_USB' || A.NetName == '+5V_USB' || A.NetName == '+3V3_USB' || A.NetName == '/VDD_USB_PHY' || A.NetName == '/CC1' || A.NetName == '/CC2' || A.NetName == 'Net-(F1-Pad1)' || A.NetName == 'Net-(J1-*' || A.NetName == 'Net-(R3-Pad1)' || A.NetName == 'Net-(R4-Pad1)' || A.NetName == 'Net-(U2-UD+)' || A.NetName == 'Net-(U2-UD-)' || A.NetName == 'Net-(U3-+Vin)' || A.NetName == 'Net-(U4-+Vin)' || A.NetName == 'Net-(U6-OUT?)' || A.NetName == 'Net-(R9-Pad1)' || A.NetName == 'Net-(R1?-Pad1)' || A.NetName == '/EVT?_OUT' || A.NetName == '/TRIG?_IN' || A.NetName == 'Net-(U17-IN?)' || A.NetName == 'Net-(C68-Pad1)' || A.NetName == 'Net-(C69-Pad1)' || A.NetName == 'Net-(C70-Pad1)' || A.NetName == 'Net-(C71-Pad1)') && B.NetName != 'GND_USB' && B.NetName != '+5V_USB' && B.NetName != '+3V3_USB' && B.NetName != '/VDD_USB_PHY' && B.NetName != '/CC1' && B.NetName != '/CC2' && B.NetName != 'Net-(F1-Pad1)' && B.NetName != 'Net-(J1-*' && B.NetName != 'Net-(R3-Pad1)' && B.NetName != 'Net-(R4-Pad1)' && B.NetName != 'Net-(U2-UD+)' && B.NetName != 'Net-(U2-UD-)' && B.NetName != 'Net-(U3-+Vin)' && B.NetName != 'Net-(U4-+Vin)' && B.NetName != 'Net-(U6-OUT?)' && B.NetName != 'Net-(R9-Pad1)' && B.NetName != 'Net-(R1?-Pad1)' && B.NetName != '/EVT?_OUT' && B.NetName != '/TRIG?_IN' && B.NetName != 'Net-(U17-IN?)' && B.NetName != 'Net-(C68-Pad1)' && B.NetName != 'Net-(C69-Pad1)' && B.NetName != 'Net-(C70-Pad1)' && B.NetName != 'Net-(C71-Pad1)' && B.NetName != 'unconnected-*' && B.NetName != '' && A.NetName != ''")
+  (constraint clearance (min 5mm)))
+(rule "Not fitted barrier capacitor C67"
+  (condition "A.memberOfFootprint('C67') || B.memberOfFootprint('C67')")
+  (constraint clearance (min 2.5mm)))
+(rule "Escape from the controller: 0.15 mm under U8"
+  (condition "A.Type != 'Zone' && B.Type != 'Zone' && A.intersectsCourtyard('U8') && B.intersectsCourtyard('U8')")
+  (constraint clearance (min 0.15mm)))
+(rule "Outputs at the pins of U13: 0.3 mm instead of 0.5 mm"
+  (condition "A.NetClass == 'Output' && A.intersectsCourtyard('U13') && B.intersectsCourtyard('U13')")
+  (constraint clearance (min 0.3mm)))
+(rule "Fine pitch components"
+  (condition "A.memberOfFootprint('U7') || A.memberOfFootprint('U8') || A.memberOfFootprint('U9') || A.memberOfFootprint('U13')")
+  (constraint clearance (min 0.15mm)))
+# Limits of JLCPCB for four layers and 35 um copper that the project settings do not cover: Place_and_route.md, Section 6.4.
+(rule "JLCPCB: plated hole of a pad to a track, 0.28 mm"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.28mm)))
+(rule "JLCPCB: plated hole of a pad to inner copper, 0.3 mm"
+  (layer inner)
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint hole_clearance (min 0.3mm)))
+(rule "JLCPCB: annular ring of a pad, 0.15 mm"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.15mm)))
+(rule "JLCPCB: silkscreen to pad, 0.15 mm"
+  (condition "B.Type == 'Pad'")
+  (constraint silk_clearance (min 0.15mm)))
+(rule "Library test points: circle at 0.14 mm"
+  (condition "A.memberOfFootprint('TP*') && B.memberOfFootprint('TP*') && B.Type == 'Pad'")
+  (constraint silk_clearance (min 0.13mm)))

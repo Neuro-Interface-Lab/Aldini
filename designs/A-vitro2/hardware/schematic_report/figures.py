@@ -14,7 +14,7 @@ KICAD = os.environ.get("KICAD_CLI", "kicad-cli")
 GRID = 1.27  # mm
 # Window frames (x0, y0, x1, y1) in 1.27 mm grid units, with a small margin.
 WINDOWS = {
-    "sheet": (0, 0, 467.7, 330.7),
+    "sheet": (0, 0, 467.7, 401.6),
     "window1": (9, 9, 161, 93),
     "window2": (9, 95, 161, 207),
     "window3": (9, 209, 161, 323),
@@ -22,6 +22,7 @@ WINDOWS = {
     "window5": (163, 217, 299, 323),
     "window6": (301, 9, 459, 153),
     "window7": (301, 155, 459, 292),
+    "window8": (9, 322, 299, 387),
 }
 
 
